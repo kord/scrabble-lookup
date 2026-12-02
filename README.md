@@ -19,7 +19,7 @@ A lightweight React + TypeScript app for exploring Scrabble words: find valid pr
 ### Interactive UI
 - Debounced input for smooth typing (short delay before searches run).
 - Mode toggle between Affix and Anagram views (implemented in the main `WordAnalyzer` component).
-- Toggle between dictionaries (SOWPODS, TWL06, CSW22 and WOW24).
+- Toggle between dictionaries (SOWPODS, TWL06, CSW24 and WOW24).
 - Clear/reset controls, helpful empty states, and a small stats bar with counts and dictionary status.
 - Hovering on a word in one of the results pane will attempt to lookup a definition of the word.
 
@@ -66,6 +66,23 @@ Verify reconstitution with:
 node scripts/validate-dicts.mjs
 ```
 
+
+## Updating the CSW dictionary
+
+The CSW list is built from a base list plus yearly diff files, so new editions can be tracked without replacing the whole base:
+
+- Base: `data/CSW22.txt`
+- Diffs: `data/csw-diffs/*.added.txt` (words to add) and `*.removed.txt` (words to remove), applied in filename order by `scripts/build-dicts.mjs`.
+
+Currently `data/csw-diffs/` holds the CSW24 changes:
+- `csw24.added.txt` — the **1816** words new in CSW24, extracted from the WESPA document *"CSW24 Complete New Words v1.0"* (https://wespa.org/docs/CSW24CompleteNewWords.pdf); matches that document's own totals (3–9: 1137, 10+ inflections: 195, other 10+: 484 → 1816).
+- `csw24.removed.txt` — the **6** words CSW24 removed (3 offensive words + their inflections).
+
+So the built CSW = `CSW22 ∪ csw24.added − csw24.removed` = **280,887 words**, matching the official CSW24 count.
+
+> **Provenance (resolved):** `CSW22.txt` has exactly 279,077 words = CSW19 (279,496) minus the 419 hate-speech words deleted in CSW22 (per Wikipedia), so the base is the official **CSW22**. **CSW24** is the current official edition (7th, published 2024) — there is no newer lexicon as of this writing.
+>
+> **Verified exact:** the result (280,887) matches Wikipedia's CSW24 per-length word-count table at every length, and a diff against an authoritative CSW24 export yields `extra = 0` (nothing missing) with exactly these 6 removals. The offensive terms are stored only in `csw24.removed.txt` (a denylist to exclude them) and are not reproduced in this document.
 
 ## Project structure (key files)
 - `src/components/WordAnalyzer.tsx` — main UI and controls.

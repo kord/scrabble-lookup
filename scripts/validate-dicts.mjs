@@ -9,7 +9,7 @@
  * Usage:  node scripts/validate-dicts.mjs
  */
 
-import { readFileSync, readdirSync } from 'fs';
+import { readFileSync, readdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -17,15 +17,38 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const DATA_DIR = join(ROOT, 'data');
 const COMPILED_DIR = join(ROOT, 'src', 'dict', 'compiled');
+const DIFFS_DIR = join(DATA_DIR, 'csw-diffs');
 
 // ── Parse a plain-text word list (one word per line) ─────────────────
-function parseTextWordList(filename) {
-    const raw = readFileSync(join(DATA_DIR, filename), 'utf-8');
+function parseTextWords(fullPath) {
+    const raw = readFileSync(fullPath, 'utf-8');
     return new Set(
         raw.split(/\r?\n/)
             .map(w => w.trim().toLowerCase())
             .filter(w => w.length > 0)
     );
+}
+
+function parseTextWordList(filename) {
+    return parseTextWords(join(DATA_DIR, filename));
+}
+
+// Apply yearly CSW diffs (mirror of build-dicts.mjs).
+function applyCswDiffs(baseSet) {
+    const result = new Set(baseSet);
+    if (!existsSync(DIFFS_DIR)) return result;
+    const files = readdirSync(DIFFS_DIR)
+        .filter(f => /\.(added|removed)\.txt$/i.test(f))
+        .sort();
+    for (const f of files) {
+        const words = parseTextWords(join(DIFFS_DIR, f));
+        const removing = /\.removed\.txt$/i.test(f);
+        for (const w of words) {
+            if (removing) result.delete(w);
+            else result.add(w);
+        }
+    }
+    return result;
 }
 
 // ── Parse a compiled chunk TS file into a Set ────────────────────────
@@ -85,7 +108,7 @@ console.log('Validating dictionary reconstitution...\n');
 // 1. Parse originals
 const originals = {
     sowpods: parseTextWordList('sowpods.txt'),
-    csw22: parseTextWordList('CSW22.txt'),
+    csw22: applyCswDiffs(parseTextWordList('CSW22.txt')),
     twl06: parseTextWordList('twl06.txt'),
     wow24: parseTextWordList('FINAL-WOW24-Full-Alphabetical.txt'),
 };

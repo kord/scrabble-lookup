@@ -18,7 +18,7 @@
  * Usage:  node scripts/build-dicts.mjs
  */
 
-import { readFileSync, writeFileSync, mkdirSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { gzipSync } from 'zlib';
@@ -27,15 +27,47 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const DATA_DIR = join(ROOT, 'data');
 const COMPILED_DIR = join(ROOT, 'src', 'dict', 'compiled');
+const DIFFS_DIR = join(DATA_DIR, 'csw-diffs');
 
 // ── Parse a plain-text word list (one word per line) ────────────────
-function parseTextWordList(filename) {
-    const raw = readFileSync(join(DATA_DIR, filename), 'utf-8');
+function parseTextWords(fullPath) {
+    const raw = readFileSync(fullPath, 'utf-8');
     return new Set(
         raw.split(/\r?\n/)
             .map(w => w.trim().toLowerCase())
             .filter(w => w.length > 0)
     );
+}
+
+function parseTextWordList(filename) {
+    return parseTextWords(join(DATA_DIR, filename));
+}
+
+// Apply yearly CSW diffs (data/csw-diffs/*.added.txt / *.removed.txt).
+function applyCswDiffs(baseSet) {
+    const result = new Set(baseSet);
+    if (!existsSync(DIFFS_DIR)) return result;
+
+    const files = readdirSync(DIFFS_DIR)
+        .filter(f => /\.(added|removed)\.txt$/i.test(f))
+        .sort();
+
+    for (const f of files) {
+        const words = parseTextWords(join(DIFFS_DIR, f));
+        const removing = /\.removed\.txt$/i.test(f);
+        let delta = 0;
+        for (const w of words) {
+            if (removing) {
+                if (result.delete(w)) delta--;
+            } else if (!result.has(w)) {
+                result.add(w);
+                delta++;
+            }
+        }
+        const sign = delta >= 0 ? '+' : '';
+        console.log(`  diff ${f}: ${removing ? 'removed' : 'added'} net ${sign}${delta} (${words.size} in file)`);
+    }
+    return result;
 }
 
 // ── Group a Set of words by length, sort, join ───────────────────────
@@ -82,12 +114,12 @@ console.log('Building compiled dictionaries...\n');
 
 // 1. Parse source files
 const A = parseTextWordList('sowpods.txt');  // SOWPODS
-const B = parseTextWordList('CSW22.txt');    // CSW22
+const B = applyCswDiffs(parseTextWordList('CSW22.txt'));  // CSW (base + yearly diffs)
 const C = parseTextWordList('twl06.txt');    // TWL06
 const D = parseTextWordList('FINAL-WOW24-Full-Alphabetical.txt'); // WOW24
 
 console.log(`  SOWPODS: ${A.size.toLocaleString()} words`);
-console.log(`  CSW22:   ${B.size.toLocaleString()} words`);
+console.log(`  CSW:     ${B.size.toLocaleString()} words`);
 console.log(`  TWL06:   ${C.size.toLocaleString()} words`);
 console.log(`  WOW24:   ${D.size.toLocaleString()} words`);
 

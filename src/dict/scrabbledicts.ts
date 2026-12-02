@@ -41,8 +41,8 @@ export const AVAILABLE_DICTIONARIES: DictionaryInfo[] = [
     },
     {
         id: 'csw22',
-        name: 'CSW22',
-        description: '2022 Collins Scrabble Words',
+        name: 'CSW24',
+        description: 'Collins Scrabble Words 2024 (CSW24)',
         instance: Csw22Dictionary,
     },
     {
