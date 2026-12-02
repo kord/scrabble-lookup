@@ -8,7 +8,14 @@ jest.mock('./dict/scrabbledicts', () => {
     check: () => false,
     findValidPrefixes: () => [] as string[],
     findValidSuffixes: () => [] as string[],
-    findAnagrams: () => ({ matches: [], isPartial: false, maxLength: 0, totalTiles: 0 }),
+    findAnagrams: () => ({
+      matches: [],
+      isPartial: false,
+      maxLength: 0,
+      totalTiles: 0,
+      totalFound: 0,
+      truncated: false,
+    }),
     getWordCount: () => 0,
   });
   const info = (id: string, name: string, description: string) => ({

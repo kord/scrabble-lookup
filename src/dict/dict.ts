@@ -25,12 +25,20 @@ export interface AnagramSearchResult {
     maxLength: number;
     /** Total number of tiles in the query (letters + blanks + groups). */
     totalTiles: number;
+    /** Total number of matches found before any limit was applied. */
+    totalFound: number;
+    /** True when `matches` was capped by the search limit. */
+    truncated: boolean;
 }
+
+/** Default cap on the number of anagram matches returned. */
+export const DEFAULT_ANAGRAM_LIMIT = 200;
 
 export class BiDirectionalDictionary {
     private forwardWords: Map<number, string[]>;  // length → sorted words
     private reverseWords: Map<number, string[]>;  // length → reversed words
     private wordSet: Set<string>;
+    private sorted = false;                        // whether buckets are sorted
     public wordCount: number;
 
     constructor(wordlist: string[] = []) {
@@ -77,6 +85,7 @@ export class BiDirectionalDictionary {
         for (const [, arr] of this.reverseWords) {
             arr.sort();
         }
+        this.sorted = true;
 
         return this;
     }
@@ -114,23 +123,28 @@ export class BiDirectionalDictionary {
         }
         this.reverseWords.get(len)!.push(reversed);
 
+        this.sorted = false;
         this.wordCount++;
         return true;
     }
 
     /**
-     * Must be called after all inserts to sort the arrays for binary search.
+     * Sort the arrays for binary search. Safe to call multiple times; it is also
+     * invoked lazily (see `ensureSorted`) so callers that build a dictionary via
+     * `insert`/`insertWords` don't have to remember to call it.
      */
     finalize(): BiDirectionalDictionary {
-        for (const [len, words] of this.forwardWords) {
-            words.sort();
-            this.forwardWords.set(len, words);
-        }
-        for (const [len, words] of this.reverseWords) {
-            words.sort();
-            this.reverseWords.set(len, words);
-        }
+        this.sorted = false;
+        this.ensureSorted();
         return this;
+    }
+
+    /** Sort the length buckets in place if they may be out of order. */
+    private ensureSorted(): void {
+        if (this.sorted) return;
+        for (const arr of this.forwardWords.values()) arr.sort();
+        for (const arr of this.reverseWords.values()) arr.sort();
+        this.sorted = true;
     }
 
     check(word: string): boolean {
@@ -145,6 +159,7 @@ export class BiDirectionalDictionary {
     }
 
     getAllWords(): string[] {
+        this.ensureSorted();
         const words: string[] = [];
         const sortedLengths = Array.from(this.forwardWords.keys()).sort((a, b) => a - b);
         for (const len of sortedLengths) {
@@ -164,6 +179,8 @@ export class BiDirectionalDictionary {
         if (typeof word !== 'string' || word.trim().length === 0) {
             throw new Error('Word must be a non-empty string');
         }
+
+        this.ensureSorted();
 
         const normalizedWord = word.toLowerCase().trim();
         const reversedWord = normalizedWord.split('').reverse().join('');
@@ -202,6 +219,8 @@ export class BiDirectionalDictionary {
             throw new Error('Word must be a non-empty string');
         }
 
+        this.ensureSorted();
+
         const normalizedWord = word.toLowerCase().trim();
         const suffixes: string[] = [];
 
@@ -239,39 +258,56 @@ export class BiDirectionalDictionary {
      *   2. If none exists, falls back to the **longest makeable words** — the
      *      greatest word length < totalTiles for which at least one word can be
      *      formed from a subset of the available tiles. `isPartial` is then true.
+     *
+     * @param limit Max matches to return (<= 0 means unlimited). Defaults to
+     *              `DEFAULT_ANAGRAM_LIMIT`; `truncated`/`totalFound` report cuts.
      */
-    findAnagrams(letters: string): AnagramSearchResult {
-        const empty: AnagramSearchResult = {
+    findAnagrams(letters: string, limit: number = DEFAULT_ANAGRAM_LIMIT): AnagramSearchResult {
+        const empty = (totalTiles = 0): AnagramSearchResult => ({
             matches: [],
             isPartial: false,
             maxLength: 0,
-            totalTiles: 0,
-        };
+            totalTiles,
+            totalFound: 0,
+            truncated: false,
+        });
 
-        if (typeof letters !== 'string') return empty;
+        if (typeof letters !== 'string') return empty();
 
         const parsed = this.parseAnagramQuery(letters);
-        if (!parsed || parsed.totalTiles === 0) return empty;
+        if (!parsed || parsed.totalTiles === 0) return empty();
 
         const { literals, blanks, groups, totalTiles } = parsed;
 
+        const finish = (
+            matches: AnagramMatch[],
+            isPartial: boolean,
+            maxLength: number
+        ): AnagramSearchResult => {
+            this.sortAnagramMatches(matches);
+            const totalFound = matches.length;
+            const capped = limit > 0 && totalFound > limit ? matches.slice(0, limit) : matches;
+            return {
+                matches: capped,
+                isPartial,
+                maxLength,
+                totalTiles,
+                totalFound,
+                truncated: capped.length < totalFound,
+            };
+        };
+
         // 1. Complete anagram — uses every available tile.
         const full = this.collectAnagramMatches(totalTiles, literals, blanks, groups);
-        if (full.length > 0) {
-            this.sortAnagramMatches(full);
-            return { matches: full, isPartial: false, maxLength: totalTiles, totalTiles };
-        }
+        if (full.length > 0) return finish(full, false, totalTiles);
 
         // 2. Fallback — longest words makeable from a subset of the tiles.
         for (let len = totalTiles - 1; len >= 1; len--) {
             const partial = this.collectAnagramMatches(len, literals, blanks, groups);
-            if (partial.length > 0) {
-                this.sortAnagramMatches(partial);
-                return { matches: partial, isPartial: true, maxLength: len, totalTiles };
-            }
+            if (partial.length > 0) return finish(partial, true, len);
         }
 
-        return { ...empty, totalTiles };
+        return empty(totalTiles);
     }
 
     /**
@@ -451,11 +487,13 @@ export class BiDirectionalDictionary {
                 return chars.join('');
             }
         }
-        // All characters are 'z', return a sentinel past-z string
-        return s + 'z';
+        // All characters are 'z' (or `s` is empty): return a sentinel greater
+        // than any word starting with `s`. '{' immediately follows 'z' in ASCII.
+        return s + String.fromCharCode(0x7B);
     }
 
     getWordsStartingWith(prefix: string): string[] {
+        this.ensureSorted();
         const normalizedPrefix = prefix.toLowerCase().trim();
         const result: string[] = [];
 
@@ -472,6 +510,7 @@ export class BiDirectionalDictionary {
     }
 
     getWordsEndingWith(suffix: string): string[] {
+        this.ensureSorted();
         const normalizedSuffix = suffix.toLowerCase().trim();
         const reversedSuffix = normalizedSuffix.split('').reverse().join('');
         const result: string[] = [];

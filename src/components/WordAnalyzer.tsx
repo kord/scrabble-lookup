@@ -202,7 +202,9 @@ const AnagramList: React.FC<{
   isPartial?: boolean;
   maxLength?: number;
   totalTiles?: number;
-}> = ({ items, isLoading = false, hasBlanks = false, isPartial = false, maxLength = 0, totalTiles = 0 }) => {
+  truncated?: boolean;
+  totalFound?: number;
+}> = ({ items, isLoading = false, hasBlanks = false, isPartial = false, maxLength = 0, totalTiles = 0, truncated = false, totalFound = 0 }) => {
   if (isLoading) return <LoadingSpinner />;
   if (items.length === 0) return <EmptyState type="anagrams" hasBlanks={hasBlanks} />;
 
@@ -240,6 +242,11 @@ const AnagramList: React.FC<{
               <AnagramChip key={item.word} word={item.word} blanks={item.blanks} />
             ))}
           </div>
+        </div>
+      )}
+      {truncated && (
+        <div className="anagram-limit-note">
+          Showing first {items.length} of {totalFound} matches
         </div>
       )}
     </div>
@@ -429,7 +436,14 @@ const WordAnalyzer: React.FC = () => {
   // Falls back to the longest makeable words when no full anagram exists.
   const anagramSearch = useMemo(() => {
     if (!debouncedInput || debouncedInput.trim().length === 0) {
-      return { matches: [] as AnagramResult[], isPartial: false, maxLength: 0, totalTiles: 0 };
+      return {
+        matches: [] as AnagramResult[],
+        isPartial: false,
+        maxLength: 0,
+        totalTiles: 0,
+        totalFound: 0,
+        truncated: false,
+      };
     }
 
     const cleanInput = debouncedInput.toLowerCase().trim();
@@ -543,8 +557,8 @@ const WordAnalyzer: React.FC = () => {
                   <span className="column-subtitle">Add before</span>
                   <span className="column-count">
                     {debouncedInput.length === 1
-                      ? affixResults.suffixes.filter(p => p.affixLength <= 2).length
-                      : affixResults.suffixes.length
+                      ? affixResults.prefixes.filter(p => p.affixLength <= 2).length
+                      : affixResults.prefixes.length
                     }</span>
                 </div>
                 <div className="column-body">
@@ -568,8 +582,8 @@ const WordAnalyzer: React.FC = () => {
                   <span className="column-subtitle">Add after</span>
                   <span className="column-count">
                     {debouncedInput.length === 1
-                      ? affixResults.prefixes.filter(p => p.affixLength <= 2).length
-                      : affixResults.prefixes.length
+                      ? affixResults.suffixes.filter(p => p.affixLength <= 2).length
+                      : affixResults.suffixes.length
                     }
                   </span>
                 </div>
@@ -612,6 +626,8 @@ const WordAnalyzer: React.FC = () => {
                   isPartial={anagramSearch.isPartial}
                   maxLength={anagramSearch.maxLength}
                   totalTiles={anagramSearch.totalTiles}
+                  truncated={anagramSearch.truncated}
+                  totalFound={anagramSearch.totalFound}
                 />
               </div>
             </div>

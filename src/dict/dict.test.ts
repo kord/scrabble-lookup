@@ -203,3 +203,37 @@ describe('findAnagrams — longest-makeable fallback', () => {
         expect(res.isPartial).toBe(false);
     });
 });
+
+describe('lazy sorting (no explicit finalize() needed)', () => {
+    it('prefix/suffix/range search works on a dictionary built via the constructor', () => {
+        // Deliberately NOT calling .finalize()
+        const d = new BiDirectionalDictionary(['cat', 'scat', 'bobcat', 'cats', 'cater']);
+        expect(sorted(d.findValidPrefixes('cat'))).toEqual(['bob', 's']);
+        expect(sorted(d.findValidSuffixes('cat'))).toEqual(['er', 's']);
+        expect(sorted(d.getWordsStartingWith('cat'))).toEqual(['cat', 'cater', 'cats']);
+        expect(sorted(d.getWordsEndingWith('cat'))).toEqual(['bobcat', 'cat', 'scat']);
+    });
+
+    it('picks up words inserted after construction', () => {
+        const d = new BiDirectionalDictionary(['cat']);
+        d.insert('scat'); // appends an out-of-order word
+        expect(sorted(d.findValidPrefixes('cat'))).toEqual(['s']);
+    });
+});
+
+describe('findAnagrams — result limit', () => {
+    it('caps matches and reports truncation', () => {
+        const d = make(['abc', 'acb', 'bac', 'bca', 'cab', 'cba']);
+        const res = d.findAnagrams('abc', 3);
+        expect(res.totalFound).toBe(6);
+        expect(res.truncated).toBe(true);
+        expect(res.matches.length).toBe(3);
+    });
+
+    it('does not truncate when under the limit', () => {
+        const d = make(['cat', 'act']);
+        const res = d.findAnagrams('cat', 50);
+        expect(res.truncated).toBe(false);
+        expect(res.totalFound).toBe(res.matches.length);
+    });
+});
