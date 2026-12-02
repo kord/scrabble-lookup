@@ -3,7 +3,7 @@
  * pipe-delimited files with optimal deduplication.
  *
  * This script:
- *   1. Parses raw word arrays from data/{sowpods,twl06,CSW22}.ts
+ *   1. Parses raw text word lists from data/{sowpods,twl06,CSW22}.txt
  *      + data/FINAL-WOW24-Full-Alphabetical.txt
  *   2. Computes all 15 Venn-diagram "atoms" (regions of 4-set overlap)
  *   3. Assigns each non-empty atom its own chunk file (1:1 mapping)
@@ -28,26 +28,7 @@ const ROOT = join(__dirname, '..');
 const DATA_DIR = join(ROOT, 'data');
 const COMPILED_DIR = join(ROOT, 'src', 'dict', 'compiled');
 
-// ── Parse a TS file that exports a const string array ────────────────
-function parseWordList(filename) {
-    const raw = readFileSync(join(DATA_DIR, filename), 'utf-8');
-    const start = raw.indexOf('[');
-    const end = raw.lastIndexOf(']');
-    if (start === -1 || end === -1) {
-        throw new Error(`Could not find array in ${filename}`);
-    }
-    const arraySrc = raw.slice(start, end + 1);
-    const cleaned = arraySrc
-        .replace(/,\s*\]/g, ']')
-        .replace(/,\s*\n\s*\]/g, '\n]');
-    const words = JSON.parse(cleaned);
-    if (!Array.isArray(words)) {
-        throw new Error(`Expected array in ${filename}, got ${typeof words}`);
-    }
-    return new Set(words.map(w => w.toLowerCase()));
-}
-
-// ── Parse a plain-text word list (uppercase, one word per line) ──────
+// ── Parse a plain-text word list (one word per line) ────────────────
 function parseTextWordList(filename) {
     const raw = readFileSync(join(DATA_DIR, filename), 'utf-8');
     return new Set(
@@ -100,9 +81,9 @@ function union(...sets) {
 console.log('Building compiled dictionaries...\n');
 
 // 1. Parse source files
-const A = parseWordList('sowpods.ts');  // SOWPODS
-const B = parseWordList('CSW22.ts');    // CSW22
-const C = parseWordList('twl06.ts');    // TWL06
+const A = parseTextWordList('sowpods.txt');  // SOWPODS
+const B = parseTextWordList('CSW22.txt');    // CSW22
+const C = parseTextWordList('twl06.txt');    // TWL06
 const D = parseTextWordList('FINAL-WOW24-Full-Alphabetical.txt'); // WOW24
 
 console.log(`  SOWPODS: ${A.size.toLocaleString()} words`);

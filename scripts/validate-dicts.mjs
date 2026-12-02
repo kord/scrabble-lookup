@@ -18,22 +18,7 @@ const ROOT = join(__dirname, '..');
 const DATA_DIR = join(ROOT, 'data');
 const COMPILED_DIR = join(ROOT, 'src', 'dict', 'compiled');
 
-// ── Parse a raw TS word-list file into a Set ─────────────────────────
-function parseWordList(filename) {
-    const raw = readFileSync(join(DATA_DIR, filename), 'utf-8');
-    const start = raw.indexOf('[');
-    const end = raw.lastIndexOf(']');
-    if (start === -1 || end === -1) {
-        throw new Error(`Could not find array in ${filename}`);
-    }
-    const cleaned = raw.slice(start, end + 1)
-        .replace(/,\s*\]/g, ']')
-        .replace(/,\s*\n\s*\]/g, '\n]');
-    const words = JSON.parse(cleaned);
-    return new Set(words.map(w => w.toLowerCase()));
-}
-
-// ── Parse a plain-text word list (uppercase, one word per line) ──────
+// ── Parse a plain-text word list (one word per line) ─────────────────
 function parseTextWordList(filename) {
     const raw = readFileSync(join(DATA_DIR, filename), 'utf-8');
     return new Set(
@@ -99,9 +84,9 @@ console.log('Validating dictionary reconstitution...\n');
 
 // 1. Parse originals
 const originals = {
-    sowpods: parseWordList('sowpods.ts'),
-    csw22: parseWordList('CSW22.ts'),
-    twl06: parseWordList('twl06.ts'),
+    sowpods: parseTextWordList('sowpods.txt'),
+    csw22: parseTextWordList('CSW22.txt'),
+    twl06: parseTextWordList('twl06.txt'),
     wow24: parseTextWordList('FINAL-WOW24-Full-Alphabetical.txt'),
 };
 

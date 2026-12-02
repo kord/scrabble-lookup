@@ -29,7 +29,7 @@ To keep the bundle small, the raw wordlists in `data/` (~16 MB of TypeScript arr
 
 ### How it works
 
-1. **Parse** the four raw word lists from `data/`: `sowpods.ts`, `CSW22.ts`, `twl06.ts` (TypeScript string arrays) and `FINAL-WOW24-Full-Alphabetical.txt` (one uppercase word per line).
+1. **Parse** the four raw word lists from `data/` — all plain text, one word per line: `sowpods.txt`, `CSW22.txt`, `twl06.txt` and `FINAL-WOW24-Full-Alphabetical.txt`.
 2. **Compute all 15 Venn-diagram atoms** — the non-overlapping regions of the 4-set Venn diagram (A=SOWPODS, B=CSW22, C=TWL06, D=WOW24). Each atom is the set of words in exactly the labelled dictionaries.
 3. **Write one chunk per non-empty atom.** With 4 sets, exhaustive partition enumeration is infeasible (Bell(15) ≈ 1.4 billion), so each non-empty atom maps 1:1 to a chunk.
 4. **Write a manifest** (`src/dict/compiled/manifest.ts`) that imports the chunks and reconstitutes each dictionary as a union of the atoms that contain its letter. `scrabbledicts.ts` re-exports from the manifest.
@@ -75,7 +75,7 @@ node scripts/validate-dicts.mjs
 - `src/dict/dict.test.ts` — unit tests for the search functions.
 - `src/dict/scrabbledicts.ts` — reconstitutes dictionary instances from compiled files.
 - `src/dict/compiled/` — auto-generated length-grouped wordlists (gitignored; built by `scripts/build-dicts.mjs`).
-- `data/` — raw source wordlists (`sowpods.ts`, `CSW22.ts`, `twl06.ts`, `FINAL-WOW24-Full-Alphabetical.txt`).
+- `data/` — raw source wordlists, plain text one word per line (`sowpods.txt`, `CSW22.txt`, `twl06.txt`, `FINAL-WOW24-Full-Alphabetical.txt`).
 - `scripts/build-dicts.mjs` — compiles raw wordlists into `src/dict/compiled`.
 - `scripts/validate-dicts.mjs` — verifies reconstitution matches the raw wordlists.
 - `scripts/ensure-dicts.mjs` — builds the compiled dictionaries on demand if missing.
