@@ -8,6 +8,25 @@
  * This allows efficient prefix and suffix lookup without a trie.
  */
 
+export interface AnagramMatch {
+    word: string;
+    blanks: number;
+}
+
+export interface AnagramSearchResult {
+    /** Words found (full anagrams, or longest makeable words when isPartial). */
+    matches: AnagramMatch[];
+    /**
+     * True when no word uses every available tile, so we fell back to
+     * reporting the longest words that can still be formed from a subset.
+     */
+    isPartial: boolean;
+    /** Length of the returned words. */
+    maxLength: number;
+    /** Total number of tiles in the query (letters + blanks + groups). */
+    totalTiles: number;
+}
+
 export class BiDirectionalDictionary {
     private forwardWords: Map<number, string[]>;  // length → sorted words
     private reverseWords: Map<number, string[]>;  // length → reversed words
@@ -205,39 +224,194 @@ export class BiDirectionalDictionary {
     }
 
     /**
-     * Finds all anagrams of the given letters (with ? wildcard support)
+     * Finds anagrams of the given letters.
+     *
+     * Supported query syntax:
+     *   - Letters a–z            : tiles you hold (multiplicity respected)
+     *   - ?                      : a blank/wildcard tile (matches any letter)
+     *   - (xyz)                  : a "flexible" tile — any ONE of the letters
+     *                              x, y or z may be used once (e.g. a hook onto
+     *                              a word already on the board)
+     *
+     * Behaviour:
+     *   1. First looks for a *complete* anagram that uses every available tile
+     *      (length === totalTiles).
+     *   2. If none exists, falls back to the **longest makeable words** — the
+     *      greatest word length < totalTiles for which at least one word can be
+     *      formed from a subset of the available tiles. `isPartial` is then true.
      */
-    findAnagrams(letters: string): Array<{ word: string; blanks: number }> {
-        if (typeof letters !== 'string') {
-            return [];
+    findAnagrams(letters: string): AnagramSearchResult {
+        const empty: AnagramSearchResult = {
+            matches: [],
+            isPartial: false,
+            maxLength: 0,
+            totalTiles: 0,
+        };
+
+        if (typeof letters !== 'string') return empty;
+
+        const parsed = this.parseAnagramQuery(letters);
+        if (!parsed || parsed.totalTiles === 0) return empty;
+
+        const { literals, blanks, groups, totalTiles } = parsed;
+
+        // 1. Complete anagram — uses every available tile.
+        const full = this.collectAnagramMatches(totalTiles, literals, blanks, groups);
+        if (full.length > 0) {
+            this.sortAnagramMatches(full);
+            return { matches: full, isPartial: false, maxLength: totalTiles, totalTiles };
         }
 
-        const normalizedLetters = letters.toLowerCase().trim();
-        if (normalizedLetters.length === 0) return [];
-        if (!/^[a-z?]+$/.test(normalizedLetters)) return [];
-
-        const results: Array<{ word: string; blanks: number }> = [];
-
-        // Count available letters
-        const letterCount = this.countLetters(normalizedLetters);
-        const blankCount = normalizedLetters.split('?').length - 1;
-        const inputLength = normalizedLetters.length;
-
-        // Only check words of the same length
-        const candidateWords = this.forwardWords.get(inputLength);
-        if (!candidateWords) return results;
-
-        for (const dictWord of candidateWords) {
-            const usedBlanks = this.canFormWord(dictWord, letterCount, blankCount);
-            if (usedBlanks !== -1) {
-                results.push({ word: dictWord, blanks: usedBlanks });
+        // 2. Fallback — longest words makeable from a subset of the tiles.
+        for (let len = totalTiles - 1; len >= 1; len--) {
+            const partial = this.collectAnagramMatches(len, literals, blanks, groups);
+            if (partial.length > 0) {
+                this.sortAnagramMatches(partial);
+                return { matches: partial, isPartial: true, maxLength: len, totalTiles };
             }
         }
 
-        return results;
+        return { ...empty, totalTiles };
     }
 
-    // ======== Helper methods ========
+    /**
+     * Parse an anagram query into its component resources.
+     * Returns null if the query is malformed.
+     */
+    private parseAnagramQuery(input: string): {
+        literals: Map<string, number>;
+        blanks: number;
+        groups: Set<string>[];
+        totalTiles: number;
+    } | null {
+        const s = input.toLowerCase().trim();
+        if (s.length === 0) return null;
+
+        const literals = new Map<string, number>();
+        const groups: Set<string>[] = [];
+        let blanks = 0;
+
+        let i = 0;
+        while (i < s.length) {
+            const ch = s[i];
+
+            if (ch === ' ' || ch === '\t' || ch === '\n') {
+                i++;
+            } else if (ch === '?') {
+                blanks++;
+                i++;
+            } else if (ch === '(') {
+                const close = s.indexOf(')', i + 1);
+                if (close === -1) return null; // unbalanced parentheses
+                const inner = s.slice(i + 1, close);
+                if (!/^[a-z]+$/.test(inner)) return null; // groups hold letters only
+                groups.push(new Set(inner.split('')));
+                i = close + 1;
+            } else if (ch >= 'a' && ch <= 'z') {
+                literals.set(ch, (literals.get(ch) || 0) + 1);
+                i++;
+            } else {
+                return null; // invalid character (e.g. stray ')')
+            }
+        }
+
+        let literalCount = 0;
+        for (const c of literals.values()) literalCount += c;
+        const totalTiles = literalCount + blanks + groups.length;
+
+        return { literals, blanks, groups, totalTiles };
+    }
+
+    /**
+     * Collect all dictionary words of `len` letters formable from the
+     * available literals, blanks and flexible groups.
+     */
+    private collectAnagramMatches(
+        len: number,
+        literals: Map<string, number>,
+        blanks: number,
+        groups: Set<string>[]
+    ): AnagramMatch[] {
+        const candidates = this.forwardWords.get(len);
+        if (!candidates) return [];
+
+        const out: AnagramMatch[] = [];
+        for (const word of candidates) {
+            const used = this.canFormWithGroups(word, literals, blanks, groups);
+            if (used !== -1) {
+                out.push({ word, blanks: used });
+            }
+        }
+        return out;
+    }
+
+    private sortAnagramMatches(matches: AnagramMatch[]): void {
+        matches.sort((a, b) => {
+            if (a.blanks !== b.blanks) return a.blanks - b.blanks;
+            return a.word.localeCompare(b.word);
+        });
+    }
+
+    /**
+     * Determine how many blanks are needed to form `word`, preferring literal
+     * tiles first, then flexible group tiles, then blanks.
+     *
+     * @returns number of blanks used, or -1 if the word cannot be formed.
+     */
+    private canFormWithGroups(
+        word: string,
+        letters: Map<string, number>,
+        blankCount: number,
+        groups: Set<string>[]
+    ): number {
+        const available = new Map(letters);
+        const overflow: string[] = [];
+
+        // Use literal tiles first.
+        for (const ch of word) {
+            const count = available.get(ch) || 0;
+            if (count > 0) {
+                available.set(ch, count - 1);
+            } else {
+                overflow.push(ch);
+            }
+        }
+
+        let blanksNeeded = overflow.length;
+
+        // Cover as many remaining letters as possible with flexible groups.
+        // Each group can supply exactly one letter, so this is a bipartite
+        // matching (augmenting-path / Kuhn's algorithm).
+        if (groups.length > 0 && overflow.length > 0) {
+            const groupToOverflow: number[] = new Array(groups.length).fill(-1);
+
+            const tryAssign = (oi: number, visited: boolean[]): boolean => {
+                for (let gi = 0; gi < groups.length; gi++) {
+                    if (visited[gi]) continue;
+                    if (!groups[gi].has(overflow[oi])) continue;
+                    visited[gi] = true;
+                    if (
+                        groupToOverflow[gi] === -1 ||
+                        tryAssign(groupToOverflow[gi], visited)
+                    ) {
+                        groupToOverflow[gi] = oi;
+                        return true;
+                    }
+                }
+                return false;
+            };
+
+            let matched = 0;
+            for (let oi = 0; oi < overflow.length; oi++) {
+                const visited = new Array(groups.length).fill(false);
+                if (tryAssign(oi, visited)) matched++;
+            }
+            blanksNeeded = overflow.length - matched;
+        }
+
+        if (blanksNeeded > blankCount) return -1;
+        return blanksNeeded;
+    }
 
     private lowerBound(sortedArray: string[], target: string): number {
         let lo = 0;
@@ -279,33 +453,6 @@ export class BiDirectionalDictionary {
         }
         // All characters are 'z', return a sentinel past-z string
         return s + 'z';
-    }
-
-    private countLetters(s: string): Map<string, number> {
-        const counts = new Map<string, number>();
-        for (const ch of s) {
-            if (ch === '?') continue;
-            counts.set(ch, (counts.get(ch) || 0) + 1);
-        }
-        return counts;
-    }
-
-    private canFormWord(word: string, letterCount: Map<string, number>, blankCount: number): number {
-        const available = new Map(letterCount);
-        let blanksUsed = 0;
-
-        for (const ch of word) {
-            const count = available.get(ch) || 0;
-            if (count > 0) {
-                available.set(ch, count - 1);
-            } else if (blanksUsed < blankCount) {
-                blanksUsed++;
-            } else {
-                return -1; // Cannot form this word
-            }
-        }
-
-        return blanksUsed;
     }
 
     getWordsStartingWith(prefix: string): string[] {

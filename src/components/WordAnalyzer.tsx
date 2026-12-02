@@ -39,7 +39,9 @@ const StatsSummary: React.FC<{
   blankCount: number;
   activeTab: 'affixes' | 'anagrams';
   anagramCount: number;
-}> = ({ inputLength, prefixCount, suffixCount, totalCombinations, wordExists, blankCount, activeTab, anagramCount }) => {
+  isPartial: boolean;
+  anagramMaxLength: number;
+}> = ({ inputLength, prefixCount, suffixCount, totalCombinations, wordExists, blankCount, activeTab, anagramCount, isPartial, anagramMaxLength }) => {
   return (
     <div className="stats-summary">
       {inputLength > 0 && activeTab === 'affixes' && (
@@ -80,6 +82,14 @@ const StatsSummary: React.FC<{
           <span className="stat-item">
             Matches: <strong>{anagramCount}</strong>
           </span>
+          {isPartial && (
+            <>
+              <span className="stat-divider">|</span>
+              <span className="stat-item">
+                Longest: <strong>{anagramMaxLength}</strong>
+              </span>
+            </>
+          )}
         </>
       )}
       {inputLength === 0 && (
@@ -189,7 +199,10 @@ const AnagramList: React.FC<{
   items: AnagramResult[];
   isLoading?: boolean;
   hasBlanks?: boolean;
-}> = ({ items, isLoading = false, hasBlanks = false }) => {
+  isPartial?: boolean;
+  maxLength?: number;
+  totalTiles?: number;
+}> = ({ items, isLoading = false, hasBlanks = false, isPartial = false, maxLength = 0, totalTiles = 0 }) => {
   if (isLoading) return <LoadingSpinner />;
   if (items.length === 0) return <EmptyState type="anagrams" hasBlanks={hasBlanks} />;
 
@@ -198,6 +211,13 @@ const AnagramList: React.FC<{
 
   return (
     <div className="anagram-list-container">
+      {isPartial && (
+        <div className="anagram-partial-note">
+          <span className="partial-icon">⤵</span>
+          No complete anagram uses all {totalTiles} tiles — showing the longest
+          makeable words ({maxLength} letters)
+        </div>
+      )}
       {exactMatches.length > 0 && (
         <div className="anagram-group">
           <div className="anagram-group-header">
@@ -405,28 +425,18 @@ const WordAnalyzer: React.FC = () => {
     };
   }, [debouncedInput, activeDictionary]);
 
-  // Anagram search with proper ? wildcard handling
-  const anagramResults = useMemo(() => {
+  // Anagram search — supports ? blanks and (xyz) flexible letter groups.
+  // Falls back to the longest makeable words when no full anagram exists.
+  const anagramSearch = useMemo(() => {
     if (!debouncedInput || debouncedInput.trim().length === 0) {
-      return [] as AnagramResult[];
+      return { matches: [] as AnagramResult[], isPartial: false, maxLength: 0, totalTiles: 0 };
     }
 
     const cleanInput = debouncedInput.toLowerCase().trim();
-
-    // Don't search if input has characters other than letters and ?
-    if (!/^[a-z?]+$/.test(cleanInput)) return [];
-
-    const results = activeDictionary.findAnagrams(cleanInput);
-    if (results && Array.isArray(results)) {
-      results.sort((a, b) => {
-        if (a.blanks !== b.blanks) return a.blanks - b.blanks;
-        return a.word.localeCompare(b.word);
-      });
-      return results;
-    }
-
-    return [];
+    return activeDictionary.findAnagrams(cleanInput);
   }, [debouncedInput, activeDictionary]);
+
+  const anagramResults = anagramSearch.matches;
 
   const clearInput = useCallback(() => {
     setInput('');
@@ -470,7 +480,7 @@ const WordAnalyzer: React.FC = () => {
             type="text"
             value={input}
             onChange={handleInputChange}
-            placeholder={activeTab === 'anagrams' ? "Add some letters... use ? for blanks" : "Type a word..."}
+            placeholder={activeTab === 'anagrams' ? "Letters, ? for blanks, (abc) to hook any of these once" : "Type a word..."}
             className="word-input"
             autoFocus
             spellCheck={false}
@@ -506,6 +516,8 @@ const WordAnalyzer: React.FC = () => {
             blankCount={blankCount}
             activeTab={activeTab}
             anagramCount={anagramResults.length}
+            isPartial={anagramSearch.isPartial}
+            anagramMaxLength={anagramSearch.maxLength}
           />
         )}
       </div>
@@ -584,7 +596,11 @@ const WordAnalyzer: React.FC = () => {
                 <span className="column-icon">🔄</span>
                 <span className="column-title">Anagrams</span>
                 <span className="column-subtitle">
-                  {blankCount > 0 ? 'Wildcard matches' : 'Exact anagrams'}
+                  {anagramSearch.isPartial
+                    ? `Longest makeable (${anagramSearch.maxLength})`
+                    : blankCount > 0
+                      ? 'Wildcard matches'
+                      : 'Exact anagrams'}
                 </span>
                 <span className="column-count">{anagramResults.length}</span>
               </div>
@@ -593,6 +609,9 @@ const WordAnalyzer: React.FC = () => {
                   items={anagramResults}
                   isLoading={isAnalyzing}
                   hasBlanks={blankCount > 0}
+                  isPartial={anagramSearch.isPartial}
+                  maxLength={anagramSearch.maxLength}
+                  totalTiles={anagramSearch.totalTiles}
                 />
               </div>
             </div>
@@ -610,6 +629,7 @@ const WordAnalyzer: React.FC = () => {
           <div className="welcome-examples">
             <p>Try: <code>help</code>, <code>act</code>, <code>test</code>, <code>listen</code></p>
             <p>Use <code>?</code> for blanks: <code>mdo?</code>, <code>c?t</code>, <code>??t</code>, <code>l?st?n</code></p>
+            <p>Use <code>(abc)</code> for a flexible tile — any one of those letters once: <code>cat(s)</code>, <code>st(aeiou)r</code></p>
           </div>
         </div>
       )}
