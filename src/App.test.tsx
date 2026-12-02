@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 
 // Provide lightweight fake dictionaries so this smoke test doesn't build the
 // multi-megabyte real dictionaries when the module graph is imported.
@@ -45,5 +45,29 @@ test('renders the Scrabble Helper heading', () => {
   expect(
     screen.getByRole('heading', { name: /scrabble helper/i })
   ).toBeInTheDocument();
+});
+
+test('Tab key toggles between Affix and Anagram modes', () => {
+  const { container } = render(<App />);
+  const track = () => container.querySelector('.tab-slider-track');
+  expect(track()?.className).not.toContain('anagram-active');
+
+  fireEvent.keyDown(window, { key: 'Tab' });
+  expect(track()?.className).toContain('anagram-active');
+
+  fireEvent.keyDown(window, { key: 'Tab' });
+  expect(track()?.className).not.toContain('anagram-active');
+});
+
+test('typing a letter when unfocused focuses the search box and appends', () => {
+  const { container } = render(<App />);
+  const input = container.querySelector('.word-input') as HTMLInputElement;
+  input.blur();
+
+  fireEvent.keyDown(window, { key: 'c' });
+
+  const inputAfter = container.querySelector('.word-input') as HTMLInputElement;
+  expect(inputAfter.value).toBe('c');
+  expect(document.activeElement).toBe(inputAfter);
 });
 

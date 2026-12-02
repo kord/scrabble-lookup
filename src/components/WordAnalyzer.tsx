@@ -344,6 +344,7 @@ const WordAnalyzer: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'affixes' | 'anagrams'>('affixes');
   const [activeDictionaryId, setActiveDictionaryId] = useState<string>('sowpods');
   const debounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   // Map dictionary IDs to instances
   const dictionaryMap: Record<string, typeof SowpodsDictionary> = useMemo(() => ({
@@ -370,9 +371,8 @@ const WordAnalyzer: React.FC = () => {
     setActiveDictionaryId(newId);
   }, []);
 
-  // Handle input change with debouncing
-  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
+  // Shared debounced input updater (used by typing and the type-anywhere handler)
+  const pushInput = useCallback((value: string) => {
     setInput(value);
     setIsAnalyzing(true);
 
@@ -385,6 +385,11 @@ const WordAnalyzer: React.FC = () => {
       setIsAnalyzing(false);
     }, 200);
   }, []);
+
+  // Handle input change with debouncing
+  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
+    pushInput(e.target.value);
+  }, [pushInput]);
 
   // Cleanup timeout on unmount
   useEffect(() => {
@@ -462,6 +467,54 @@ const WordAnalyzer: React.FC = () => {
     setActiveTab(prev => prev === 'affixes' ? 'anagrams' : 'affixes');
   }, []);
 
+  // Keyboard affordances:
+  //   - Tab (without Shift) swaps modes
+  //   - Typing a search character while the input isn't focused focuses it and appends
+  useEffect(() => {
+    const isEditable = (el: Element | null): boolean =>
+      !!el && (
+        el.tagName === 'INPUT' ||
+        el.tagName === 'TEXTAREA' ||
+        el.tagName === 'SELECT' ||
+        (el as HTMLElement).isContentEditable
+      );
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      // Tab swaps modes; Shift+Tab keeps normal focus navigation.
+      if (e.key === 'Tab' && !e.shiftKey) {
+        e.preventDefault();
+        toggleTab();
+        return;
+      }
+
+      // Don't hijack shortcuts.
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      // Type-anywhere: focus the search box and append the typed character.
+      if (e.key.length === 1 && /[a-zA-Z?()]/.test(e.key) && !isEditable(document.activeElement)) {
+        e.preventDefault();
+        const next = input + e.key;
+        pushInput(next);
+        const el = inputRef.current;
+        if (el) {
+          el.focus();
+          const setCaretToEnd = () => {
+            const len = el.value.length;
+            el.setSelectionRange(len, len);
+          };
+          if (typeof requestAnimationFrame === 'function') {
+            requestAnimationFrame(setCaretToEnd);
+          } else {
+            setCaretToEnd();
+          }
+        }
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [input, pushInput, toggleTab]);
+
   return (
     <div className="word-analyzer">
       {/* Header */}
@@ -494,6 +547,7 @@ const WordAnalyzer: React.FC = () => {
             type="text"
             value={input}
             onChange={handleInputChange}
+            ref={inputRef}
             placeholder={activeTab === 'anagrams' ? "Letters, ? for blanks, (abc) to hook any of these once" : "Type a word..."}
             className="word-input"
             autoFocus
@@ -646,6 +700,7 @@ const WordAnalyzer: React.FC = () => {
             <p>Try: <code>help</code>, <code>act</code>, <code>test</code>, <code>listen</code></p>
             <p>Use <code>?</code> for blanks: <code>mdo?</code>, <code>c?t</code>, <code>??t</code>, <code>l?st?n</code></p>
             <p>Use <code>(abc)</code> for a flexible tile — any one of those letters once: <code>cat(s)</code>, <code>st(aeiou)r</code></p>
+            <p>Keyboard: press <code>Tab</code> to switch modes, or just start typing anywhere.</p>
           </div>
         </div>
       )}
