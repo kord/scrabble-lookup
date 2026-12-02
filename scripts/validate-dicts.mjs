@@ -15,11 +15,12 @@ import { fileURLToPath } from 'url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
-const DICT_SRC = join(ROOT, 'src', 'dict');
+const DATA_DIR = join(ROOT, 'data');
+const COMPILED_DIR = join(ROOT, 'src', 'dict', 'compiled');
 
 // ── Parse a raw TS word-list file into a Set ─────────────────────────
 function parseWordList(filename) {
-    const raw = readFileSync(join(DICT_SRC, filename), 'utf-8');
+    const raw = readFileSync(join(DATA_DIR, filename), 'utf-8');
     const start = raw.indexOf('[');
     const end = raw.lastIndexOf(']');
     if (start === -1 || end === -1) {
@@ -34,7 +35,7 @@ function parseWordList(filename) {
 
 // ── Parse a plain-text word list (uppercase, one word per line) ──────
 function parseTextWordList(filename) {
-    const raw = readFileSync(join(DICT_SRC, filename), 'utf-8');
+    const raw = readFileSync(join(DATA_DIR, filename), 'utf-8');
     return new Set(
         raw.split(/\r?\n/)
             .map(w => w.trim().toLowerCase())
@@ -44,7 +45,7 @@ function parseTextWordList(filename) {
 
 // ── Parse a compiled chunk TS file into a Set ────────────────────────
 function parseCompiledChunk(filename) {
-    const raw = readFileSync(join(DICT_SRC, 'compiled', filename), 'utf-8');
+    const raw = readFileSync(join(COMPILED_DIR, filename), 'utf-8');
     const words = new Set();
 
     // Extract all pipe-delimited strings from Record<number, string>
@@ -62,7 +63,7 @@ function parseCompiledChunk(filename) {
 
 // ── Parse manifest.ts to get chunk → dictionary mapping ──────────────
 function parseManifest() {
-    const raw = readFileSync(join(DICT_SRC, 'compiled', 'manifest.ts'), 'utf-8');
+    const raw = readFileSync(join(COMPILED_DIR, 'manifest.ts'), 'utf-8');
     const map = {};
 
     // Strategy 1: look for DICT_MAP comments (written by newer build-dicts.mjs)
@@ -111,7 +112,7 @@ for (const [name, set] of Object.entries(originals)) {
 
 // 2. Parse all compiled chunks
 const chunks = {};
-const chunkFiles = readdirSync(join(DICT_SRC, 'compiled')).filter(f => /^chunk-\d+\.ts$/.test(f));
+const chunkFiles = readdirSync(COMPILED_DIR).filter(f => /^chunk-\d+\.ts$/.test(f));
 for (const f of chunkFiles) {
     chunks[f] = parseCompiledChunk(f);
 }

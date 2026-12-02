@@ -3,8 +3,8 @@
  * pipe-delimited files with optimal deduplication.
  *
  * This script:
- *   1. Parses raw word arrays from src/dict/{sowpods,twl06,CSW22}.ts
- *      + src/dict/FINAL-WOW24-Full-Alphabetical.txt
+ *   1. Parses raw word arrays from data/{sowpods,twl06,CSW22}.ts
+ *      + data/FINAL-WOW24-Full-Alphabetical.txt
  *   2. Computes all 15 Venn-diagram "atoms" (regions of 4-set overlap)
  *   3. Assigns each non-empty atom its own chunk file (1:1 mapping)
  *   4. Writes chunk files + a manifest.ts
@@ -25,12 +25,12 @@ import { gzipSync } from 'zlib';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
-const DICT_SRC = join(ROOT, 'src', 'dict');
-const COMPILED_DIR = join(DICT_SRC, 'compiled');
+const DATA_DIR = join(ROOT, 'data');
+const COMPILED_DIR = join(ROOT, 'src', 'dict', 'compiled');
 
 // ── Parse a TS file that exports a const string array ────────────────
 function parseWordList(filename) {
-    const raw = readFileSync(join(DICT_SRC, filename), 'utf-8');
+    const raw = readFileSync(join(DATA_DIR, filename), 'utf-8');
     const start = raw.indexOf('[');
     const end = raw.lastIndexOf(']');
     if (start === -1 || end === -1) {
@@ -49,7 +49,7 @@ function parseWordList(filename) {
 
 // ── Parse a plain-text word list (uppercase, one word per line) ──────
 function parseTextWordList(filename) {
-    const raw = readFileSync(join(DICT_SRC, filename), 'utf-8');
+    const raw = readFileSync(join(DATA_DIR, filename), 'utf-8');
     return new Set(
         raw.split(/\r?\n/)
             .map(w => w.trim().toLowerCase())

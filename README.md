@@ -1,89 +1,69 @@
 # Scrabble Helper (scrabble-lookup)
 
-A lightweight React + TypeScript app for exploring Scrabble words: find valid prefixes/suffixes, and generate anagrams (including support for blank/wildcard tiles `?`). The project ships with multiple wordlists and a small anagram engine under `src/engine`.
+A lightweight React + TypeScript app for exploring Scrabble words: find valid prefixes/suffixes, and generate anagrams (including support for blank/wildcard tiles `?` and flexible `(xyz)` letter groups). The project ships with four wordlists (SOWPODS, CSW22, TWL06, WOW24) compiled from the raw sources in `data/`.
 
 ## Features
 
 ### Affix (prefix/suffix) analysis
-- Discover valid prefixes and suffixes that form real words using the built-in dictionaries in `src/dict`.
+- Discover valid prefixes and suffixes that form real words using the compiled dictionaries in `src/dict/compiled`.
 - Character-level highlights show whether a letter position accepts prefixes, suffixes, or both.
 - Results are grouped by affix length for easy scanning.
 
 ### Anagram finder
 - Exact anagrams using only the provided letters.
 - Wildcard support: use `?` to represent blank tiles (each `?` can match any single letter).
-- Results are grouped into exact matches and wildcard matches (grouped by number of blanks used).
+- Flexible groups: use `(xyz)` to allow any one of those letters once (e.g. hooking onto a word already on the board).
+- If no word uses every tile, it falls back to the longest makeable words from a subset of the letters.
+- Results are grouped into exact matches and wildcard matches (grouped by number of blanks used), with a result cap and a "showing first N of M" note.
 
 ### Interactive UI
 - Debounced input for smooth typing (short delay before searches run).
 - Mode toggle between Affix and Anagram views (implemented in the main `WordAnalyzer` component).
-- Toggle between dictionaries (for now, SOWPODS, TWL '06 and Collins '22)
+- Toggle between dictionaries (SOWPODS, TWL06, CSW22 and WOW24).
 - Clear/reset controls, helpful empty states, and a small stats bar with counts and dictionary status.
 - Hovering on a word in one of the results pane will attempt to lookup a definition of the word.
 
 ## Dictionary compression
 
-To keep the bundle small, the three raw wordlists (~14 MB of TypeScript arrays) are never shipped directly. Instead, `scripts/build-dicts.mjs` runs as a `prebuild` step and compiles them into a minimal set of chunk files using automated set-theoretic exploration.
+To keep the bundle small, the raw wordlists in `data/` (~16 MB of TypeScript arrays plus a ~2 MB text list) are never shipped directly. Instead, `scripts/build-dicts.mjs` runs during `prebuild` (and, when the compiled output is missing, on `postinstall`/`prestart` via `scripts/ensure-dicts.mjs`) and compiles them into a minimal set of chunk files.
 
 ### How it works
 
-1. **Parse** the three raw word lists (SOWPODS, CSW22, TWL06) into Sets.
-2. **Compute all 7 Venn-diagram atoms** — the non-overlapping regions of the 3-set Venn diagram:
+1. **Parse** the four raw word lists from `data/`: `sowpods.ts`, `CSW22.ts`, `twl06.ts` (TypeScript string arrays) and `FINAL-WOW24-Full-Alphabetical.txt` (one uppercase word per line).
+2. **Compute all 15 Venn-diagram atoms** — the non-overlapping regions of the 4-set Venn diagram (A=SOWPODS, B=CSW22, C=TWL06, D=WOW24). Each atom is the set of words in exactly the labelled dictionaries.
+3. **Write one chunk per non-empty atom.** With 4 sets, exhaustive partition enumeration is infeasible (Bell(15) ≈ 1.4 billion), so each non-empty atom maps 1:1 to a chunk.
+4. **Write a manifest** (`src/dict/compiled/manifest.ts`) that imports the chunks and reconstitutes each dictionary as a union of the atoms that contain its letter. `scrabbledicts.ts` re-exports from the manifest.
 
-   | Atom | Meaning | Typical size |
-   |------|---------|-------------|
-   | `ABC` | In all 3 dictionaries | ~178k |
-   | `AB` | In SOWPODS & CSW22, not TWL06 | ~89k |
-   | `AC` | In SOWPODS & TWL06, not CSW22 | ~228 |
-   | `BC` | In CSW22 & TWL06, not SOWPODS | ~0 |
-   | `A_` | SOWPODS-only | ~400 |
-   | `B_` | CSW22-only | ~12k |
-   | `C_` | TWL06-only | ~0 |
+### Current result (4 dictionaries)
 
-   Each dictionary is just a union of its constituent atoms (e.g. SOWPODS = ABC ∪ AB ∪ AC ∪ A_).
+10 non-empty atoms → 10 chunks:
 
-3. **Enumerate all valid partitions** — every way to group the non-empty atoms into chunk files such that each dictionary can be reconstituted as a union of some subset of chunks.
-
-4. **Gzip-measure each candidate**. For every valid partition, the script serializes grouped word data, gzips it, and sums the sizes. The partition with the smallest total wins.
-
-5. **Write the winning chunk files + a manifest**. The manifest (`src/dict/compiled/manifest.ts`) imports the right chunks and exports the three reconstituted dictionary instances. `scrabbledicts.ts` simply re-exports from the manifest — it never needs to know which partition was chosen.
-
-### Optimal result for 3 dictionaries
-
-The explorer found that keeping each atom as its own file minimizes gzip size:
-
-| Chunk | Atoms | Gzip size |
-|-------|-------|-----------|
-| `chunk-0` | ABC | 605 KB |
-| `chunk-1` | AB | 342 KB |
-| `chunk-2` | AC | 1 KB |
-| `chunk-3` | A_ | 2 KB |
-| `chunk-4` | B_ | 47 KB |
-| **Total** | | **995 KB** |
+| Chunk | Atom | Gzip |
+|-------|------|------|
+| `chunk-0` | A (SOWPODS-only) | 1.7 KB |
+| `chunk-1` | B (CSW22-only) | 28.1 KB |
+| `chunk-2` | AB | 312.7 KB |
+| `chunk-3` | ABC | 0.1 KB |
+| `chunk-4` | D (WOW24-only) | 16.0 KB |
+| `chunk-5` | AD | 0.3 KB |
+| `chunk-6` | BD | 19.6 KB |
+| `chunk-7` | ABD | 32.3 KB |
+| `chunk-8` | ACD | 0.9 KB |
+| `chunk-9` | ABCD | 604.7 KB |
 
 Runtime reconstitution (from `manifest.ts`):
 
 ```
-SOWPODS ← chunks [0, 1, 2, 3]
-CSW22   ← chunks [0, 1, 4]
-TWL06   ← chunks [0, 2]
+SOWPODS ← chunks [0,2,3,5,7,8,9]
+CSW22   ← chunks [1,2,3,6,7,9]
+TWL06   ← chunks [3,8,9]
+WOW24   ← chunks [4,5,6,7,8,9]
 ```
 
-### Bundle size history
-
-| Strategy | Gzipped JS bundle | Reduction |
-|----------|------------------|-----------|
-| Original (3 full arrays) | ~2.00 MB | — |
-| 4-file common+delta | 1.43 MB | -29% |
-| 5-file with SOWPODS-CSW22 shared | 1.09 MB | -24% |
-| Partition explorer (atom-per-file) | **1.09 MB** | (same optimum) |
-
-The partition explorer converged on the same result as the manual 5-file approach — confirming it's optimal for this data. If dictionary word lists change or a 4th dictionary is added, the explorer automatically finds the new optimum.
-
-To run the explorer manually:
+Verify reconstitution with:
 
 ```powershell
-node scripts/build-dicts.mjs
+node scripts/validate-dicts.mjs
 ```
 
 
@@ -91,11 +71,14 @@ node scripts/build-dicts.mjs
 - `src/components/WordAnalyzer.tsx` — main UI and controls.
 - `src/components/WordResultChip.tsx` — individual result chips (affixes, anagrams).
 - `src/components/DictionaryTooltip.tsx` — hover tooltip with definitions from the Free Dictionary API.
-- `src/engine/anagramEngine.ts` & `src/engine/anagramUtils.ts` — anagram generation logic.
-- `src/dict/dict.ts` — `BiDirectionalDictionary` with binary-search prefix/suffix lookup.
+- `src/dict/dict.ts` — `BiDirectionalDictionary`: binary-search prefix/suffix lookup + anagram search (blanks, `(xyz)` groups, longest-makeable fallback).
+- `src/dict/dict.test.ts` — unit tests for the search functions.
 - `src/dict/scrabbledicts.ts` — reconstitutes dictionary instances from compiled files.
-- `src/dict/compiled/` — auto-generated length-grouped wordlists (see above).
-- `scripts/build-dicts.mjs` — build script that generates the compiled dictionary files.
+- `src/dict/compiled/` — auto-generated length-grouped wordlists (gitignored; built by `scripts/build-dicts.mjs`).
+- `data/` — raw source wordlists (`sowpods.ts`, `CSW22.ts`, `twl06.ts`, `FINAL-WOW24-Full-Alphabetical.txt`).
+- `scripts/build-dicts.mjs` — compiles raw wordlists into `src/dict/compiled`.
+- `scripts/validate-dicts.mjs` — verifies reconstitution matches the raw wordlists.
+- `scripts/ensure-dicts.mjs` — builds the compiled dictionaries on demand if missing.
 - `public/` and `build/` — static assets and production build output.
 - `firebase.json` — Firebase hosting config.
 
@@ -143,7 +126,7 @@ npm test
 ```
 
 ## Notes and tips
-- Dictionaries live in `src/dict`. You can add or replace wordlists there; the app is written to load dictionary files at build time.
+- Raw wordlists live in `data/` and are compiled into `src/dict/compiled` at build time (`scripts/build-dicts.mjs`). To add or update a dictionary, edit `data/` and re-run the build script.
 - Service account keys or other secrets must never be committed. This repo keeps only client config and hosting metadata; server secrets belong in environment variables or a secret manager.
 
 ## Contributing

@@ -22,6 +22,8 @@
     "postbuild": "node scripts/validate-dicts.mjs",
     "predeploy": "npm run build",
     "deploy": "firebase deploy && git commit -m firebase",
+    "postinstall": "node scripts/ensure-dicts.mjs",
+    "prestart": "node scripts/ensure-dicts.mjs",
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",

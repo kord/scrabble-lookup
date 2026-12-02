@@ -17,17 +17,22 @@
 .env.development.local
 .env.test.local
 .env.production.local
-/.firebase
-/.vscode
 
+# logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# firebase
 /.firebase
 .firebase/hosting.YnVpbGQ.cache
-/.firebase
 *.cache
-.firebase/hosting.YnVpbGQ.cache
+
+# editor
+/.vscode
+
+# generated dictionaries (built by scripts/build-dicts.mjs)
 /src/dict/compiled
-src/dict/elixir-otp-29.exe
-src/dict/otp_win64_29.0.1.exe
+
+# stray OTP installers (not source)
+/src/dict/*.exe
