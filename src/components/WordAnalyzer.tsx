@@ -342,7 +342,7 @@ const WordAnalyzer: React.FC = () => {
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
   const [debouncedInput, setDebouncedInput] = useState<string>('');
   const [activeTab, setActiveTab] = useState<'affixes' | 'anagrams'>('affixes');
-  const [activeDictionaryId, setActiveDictionaryId] = useState<string>('sowpods');
+  const [activeDictionaryId, setActiveDictionaryId] = useState<string>('csw22');
   const debounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 

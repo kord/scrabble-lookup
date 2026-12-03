@@ -28,6 +28,12 @@ export interface DictionaryInfo {
 
 export const AVAILABLE_DICTIONARIES: DictionaryInfo[] = [
     {
+        id: 'csw22',
+        name: 'CSW24',
+        description: 'Collins Scrabble Words 2024 (CSW24)',
+        instance: Csw22Dictionary,
+    },
+    {
         id: 'sowpods',
         name: 'SOWPODS',
         description: 'Int\'l tournament standard (OSW + TWL)',
@@ -38,12 +44,6 @@ export const AVAILABLE_DICTIONARIES: DictionaryInfo[] = [
         name: 'TWL06',
         description: 'North American tournament list',
         instance: Twl06Dictionary,
-    },
-    {
-        id: 'csw22',
-        name: 'CSW24',
-        description: 'Collins Scrabble Words 2024 (CSW24)',
-        instance: Csw22Dictionary,
     },
     {
         id: 'wow24',
