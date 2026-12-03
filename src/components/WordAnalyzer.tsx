@@ -548,7 +548,7 @@ const WordAnalyzer: React.FC = () => {
             value={input}
             onChange={handleInputChange}
             ref={inputRef}
-            placeholder={activeTab === 'anagrams' ? "Letters, ? for blanks, (abc) to hook any of these once" : "Type a word..."}
+            placeholder={activeTab === 'anagrams' ? "Letters, ? for blanks, (abc) for free hooks" : "Type a word..."}
             className="word-input"
             autoFocus
             spellCheck={false}
