@@ -84,6 +84,213 @@ So the built CSW = `CSW22 ∪ csw24.added − csw24.removed` = **280,887 words**
 >
 > **Verified exact:** the result (280,887) matches Wikipedia's CSW24 per-length word-count table at every length, and a diff against an authoritative CSW24 export yields `extra = 0` (nothing missing) with exactly these 6 removals. The offensive terms are stored only in `csw24.removed.txt` (a denylist to exclude them) and are not reproduced in this document.
 
+## Stalemate research (dead boards)
+
+A *dead board* is a legal position from which no further play exists: no
+arrangement of 1–7 tiles can be added without creating an illegal word. This is
+pure lexicographic research — the app doesn't need it, but the search code is a
+useful stress test of the dictionary and lives in `scripts/scratch-*.mjs` (all
+run against the compiled CSW24 lexicon).
+
+Two questions have different answers, and it's worth keeping them apart:
+
+1. **Smallest stalemated board** — geometry + lexicon only. Tile availability
+   is ignored entirely.
+2. **Smallest constructable stalemate** — the board must additionally be
+   *reachable in a real game*: every letter must come from the 100-tile
+   inventory (at most **two blanks**), and there must be an actual sequence of
+   legal plays that builds it.
+
+### What a dead board requires
+
+For a **solid** (hole-free) rectangle every legal play necessarily lies outside
+it, so each row and column word must be unextendable. Note a play may add up to
+**seven** tiles, not one, so a word is only dead if no word of length `L+1 … L+7`
+has it as a prefix or suffix. That stricter test is what makes 4×4 work and kills
+3×3, 3×4, 3×5 and every 2×N.
+
+Non-solid shapes add two more constraints:
+
+- A **lone tile on the edge of the bounding box is impossible**: the word just
+  outside would need that letter word-initial or word-final, and every letter in
+  the lexicon is both. This single rule eliminates the overwhelming majority of
+  candidate shapes (4,384,076 → 11,669 in the largest sweep).
+- A **2-letter run on a box edge is nearly forced**: it must be `xu` — the only
+  2-letter word with no `L+1 … L+7` extension at either end — or `qi` when the
+  only open end is the one *before* it (nothing in the lexicon ends in `qi`).
+
+### Smallest stalemated boards (constructability ignored)
+
+Exhaustive sweep: **every** shape with ≤13 tiles whose bounding box has area ≤22
+and ≤12 holes — 6,372,557 hole-sets → 4,384,076 tight-bbox shapes → 11,669 that
+survive the edge rules → 9 dead boards, with **0 inconclusive** results
+(`scripts/scratch-min-stalemate4.mjs`, 6m52s).
+
+| tiles | box | board | buildable | min score | blanks spent |
+|---|---|---|---|---|---|
+| **9** | 4×4 | `.q.. / qis. / .sox / ..xu` | yes | 43 | `q`, `x` (forced) |
+| 10 | 4×4 | `.fy. / faan / yae. / .n..` | yes | **32** | `f`, `f` |
+| 10 | 4×4 | `.j.. / jeux / .uwu / .xu.` | **no** | — | |
+| 11 | 4×4 | `heh. / eeew / heh. / .w..` | yes | 40 | `h`, `h` (forced) |
+| 11 | 4×4 | `..c. / .ois / ciao / .sox` | **no** | — | |
+| 12 | 4×5 | `.sez. / aweel / .yea. / ..w..` | yes | **32** | `z`, `w` |
+| 12 | 4×5 | `.j... / kaes. / .pews / .swy.` | yes | 48 | `j`, `y` |
+| 12 | 4×5 | `..c.. / .ois. / jiaos / .sox.` | **no** | — | |
+| 13 | 4×5 | `.fe.. / kaes. / .dewy / .swy.` | yes | 52 | `f`, `w` |
+| 14 | 4×4 | `twp. / whoa / posy / .ays` | yes | 63 | `p`, `h` |
+| 15 | 4×4 | `.twp / taos / wofs / psst` | yes | 49 | `w`, `w` |
+| 15 | 4×4 | `kefs / euoi / folx / six.` | **no** | — | |
+
+(The 14- and 15-tile boards come from the earlier ≤4-hole sweep; the sizes in
+between are what closed the gap. "Buildable" means a legal sequence of plays
+exists where **every intermediate board** is also a valid position.)
+
+#### Blanks are spent for the score, not just for the shortage
+
+A blank scores **0** whichever letter it stands for, so the cheapest build may
+spend blanks on expensive tiles even when the bag could supply them. Every
+reported score therefore minimises over all assignments of at most two cells to
+blanks (subject to the remaining real tiles fitting the 100-tile bag), over all
+distinct premium-square placements (deduplicated — the score depends only on
+which premium class each cell lands on), and over all legal build orders.
+
+A blank still **occupies** its square, so word multipliers apply to it normally;
+only its letter value is 0. That distinction is worth real points: blanking a
+cell on a double-word square removes the letter but not the doubling.
+
+This is worth up to 41 points on a single board: `tefs / euoi / lolz / dixy`
+drops from 95 to 54, `qats / asea / teld / sads` from 68 to 40, and the 4×4
+`anew / navy / evoe / wyes` from 85 to 63. It also changes *which* blank cells are
+wanted — usually the two highest-scoring tiles, not the scarce ones.
+
+**The smallest known stalemate is 9 tiles**, and it is constructable:
+
+```
+. q . .        rows: (lone q), qis, sox, xu
+q i s .        cols: (lone q), qis, sox, xu
+. s o x
+. . x u
+```
+
+All three words — `qis`, `sox`, `xu` — run in both directions, and `xu` is the
+only 2-letter word with no extension at either end. Two `q` and two `x` are
+needed, so both blanks are *forced* here (that is why it scores 43 despite being
+the smallest). Build order: `qis` → `sox` → `xu` → the isolated `q`, four plays.
+
+The **cheapest** stalemates found are the 10-tile `.fy. / faan / yae. / .n..` and
+the 12-tile `.sez. / aweel / .yea. / ..w..`, both at **32 points**. Here is the
+full construction of the first, showing how 32 is reached — placement centred on
+H8 (the double-word square, which the first play must cover):
+
+```
+        G   H   I   J   K
+H       .   f*  y   .   .        f* = blank        H8 = centre, double word
+I       f*  a   a   n   .        a on I9 = double letter
+J       y   a   e   .   .        f* on I7 = double letter
+K       .   n   .   .   .
+```
+
+| play | tiles | words scored | points |
+|---|---|---|---|
+| 1 | `H8=f(blank)` on DW, `I8=a` | `fa` = (0 + 1) ×2 word = **2** | 2 |
+| 2 | `I7=f(blank)` on DL | `fa` = 0 + 1 (on board) = **1** | 1 |
+| 3 | `I9=a` on DL, `I10=n` | `faan` = 0 + 1 + 1×2(DL) + 1 = **4** | 4 |
+| 4 | `J7=y` | `fy` = 0 + 4 = **4** | 4 |
+| 5 | `J9=e` | `ae` = 1 + 1 = **2** | 2 |
+| 6 | `J8=a`, `K8=n` | `yae` = 4 + 1 + 1 = **6**; `faan` = 0 + 1 + 1 + 1 = **3** | 9 |
+| 7 | `H9=y` | `fy` = 0 + 4 = **4**; `yae` = 4 + 1 + 1 = **6** | 10 |
+
+Total **32**. Both `f`s are blanked (they are worth 4 each and sit on premium
+squares), every premium is a *letter* bonus except the forced centre double, and
+the build deliberately dwells in `a`/`e` to keep the running total down. The last
+play is the biggest because `H9=y` forms two words at once.
+
+`heh. / eeew / heh. / .w..` is also worth a look: `eeew` is a genuine CSW
+interjection, and the board needs four `h` against two in the bag — exactly at the
+blank limit. Anything needing **three** over-quota tiles (e.g. a board with five
+`m`s) is unreachable no matter what.
+
+Note that being dead and being constructible are independent: three of the nine
+dead boards cannot be built at all, even though they use only common letters.
+
+Open: boards with ≤13 tiles in a bounding box **larger than 22 cells** were not
+enumerated (the search space explodes combinatorially), so 9 is an upper bound on
+the minimum, not a proven one.
+
+### The 4×4 census (all solid 4×4 stalemates)
+
+There are exactly **29** dead solid 4×4 boards. Applying the real tile inventory
+and a build-order search, **24 of 29 are constructable**. The five that are not
+fail in two different ways:
+
+- **unbuildable** — no legal sequence of plays produces them, even ignoring tile
+  counts: `areg/rivo/evoe/goey`, `awfy/whoa/fozy/yays`, `they/hiya/eyry/yays`,
+  `welp/emys/lyms/psst`.
+- **too many tiles of one letter** — `shhh/hmmm/hmmm/hmmm` needs **11 blanks**
+  (it wants four `h` and nine `m` against two of each in the bag). Dead on paper,
+  unreachable in practice — the case that first suggested the whole distinction.
+
+| board | min score | blanks spent |
+|---|---|---|
+| `asea / savs / evoe / asea` | **39** | `v`, `v` |
+| `asea / sevs / evoe / asea` | **39** | `v`, `v` |
+| `asea / sovs / evoe / asea` | **39** | `v`, `v` |
+| `qats / asea / teld / sads` | 40 | `q`, `t` |
+| `eeew / evoe / eoan / wena` | 43 | `w`, `v` |
+| `welp / emus / luvs / psst` | 53 | `w`, `v` |
+| `brap / rebs / abbs / psst` | 54 | `b`, `b` |
+| `tefs / euoi / lolz / dixy` | 54 | `z`, `x` |
+| `teld / euoi / folx / sizy` | 54 | `x`, `z` |
+| `maty / asea / tedy / yays` | 58 | `y`, `y` |
+| `paty / asea / tedy / yays` | 58 | `y`, `y` |
+| `deek / eyne / enuf / kefs` | 62 | `k`, `f` |
+| `nyed / yebo / ebbs / dost` | 62 | `y`, `b` |
+| `syed / yebo / ebbs / dost` | 62 | `y`, `b` |
+| `anew / navy / evoe / wyes` | 63 | `w`, `v` |
+| `sjoe / jasy / osar / eyry` | 64 | `j`, `y` |
+| `hyed / yebo / ebbs / dost` | 68 | `y`, `b` |
+| `tecs / elhi / chez / sizy` | 72 | `z`, `z` |
+| `fady / asea / dexy / yays` | 77 | `y`, `y` |
+| `wady / asea / dexy / yays` | 77 | `y`, `y` |
+| `whys / hugy / ygoe / syed` | 83 | `y`, `y` |
+| `gjus / jivy / uvae / syed` | 84 | `j`, `j` |
+| `yuch / uvae / cazh / hehs` | 104 | `h`, `h` |
+| **`awfy / whoa / foxy / yays`** | **111** | `y`, `y` |
+
+The `awfy / whoa / foxy / yays` board that first looked like *the* answer is the
+**most expensive** of the 24. Its four `y` force both blanks just to stay inside
+the bag, leaving nothing to spend on an expensive tile — the cheapest 4×4 is
+instead the `asea / ? / evoe / asea` family at **39**, blanking both `v`s. Most of
+the 24 need 5–7 plays to build.
+
+Minimum scores above come from a bitmask DP over every legal intermediate board
+(each intermediate position must itself be a valid one), crossed with every
+distinct premium-square assignment of the pattern and every feasible pair of
+blanks. Placements are deduplicated: the score depends only on which premium
+square each cell lands on, which collapses 128 centre-aligned placements to 16
+distinct configurations. Standard premiums apply: a square counts only for the
+tile placed on it that turn, and the first play must cover the centre (a
+double-word).
+
+**Caveat:** "min score" means *the cheapest way to construct that exact position*.
+In a real game the total also depends on what the opponent scores and on which
+tiles are drawn; the figure is a lower bound on the builder's contribution, not a
+game total.
+
+### Reproducing
+
+```
+node scripts/scratch-min-stalemate4.mjs 22 13 12 14400       # area<=22, tiles<=13, holes<=12
+node scripts/scratch-min-score.mjs                           # 4x4 census, optimal blanks
+node scripts/scratch-min-score.mjs ".q../qis./.sox/..xu"     # any specific board(s)
+node scripts/scratch-best-play.mjs ".fy./faan/yae./.n.."    # replay the cheapest build
+node scripts/scratch-board-report.mjs ".q../qis./.sox/..xu" # validity/deadness/inventory
+```
+
+Sweeps print progress every 5 s (percentage of a pre-counted total, current
+box/hole-count, rate, ETA) and flag any single shape that takes over 2 s, so a
+long run can be watched rather than guessed at.
+
 ## Project structure (key files)
 - `src/components/WordAnalyzer.tsx` — main UI and controls.
 - `src/components/WordResultChip.tsx` — individual result chips (affixes, anagrams).
@@ -96,6 +303,7 @@ So the built CSW = `CSW22 ∪ csw24.added − csw24.removed` = **280,887 words**
 - `scripts/build-dicts.mjs` — compiles raw wordlists into `src/dict/compiled`.
 - `scripts/validate-dicts.mjs` — verifies reconstitution matches the raw wordlists.
 - `scripts/ensure-dicts.mjs` — builds the compiled dictionaries on demand if missing.
+- `scripts/scratch-*.mjs` — dictionary/geometry research: stalemate searches, minimal-score analysis, per-board reports (see *Stalemate research* above).
 - `public/` and `build/` — static assets and production build output.
 - `firebase.json` — Firebase hosting config.
 

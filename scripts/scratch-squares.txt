@@ -1,0 +1,40 @@
+Dictionary: CSW24 (280,887 words)
+
+########## 3-LETTER DEAD-END WORDS — WORD SQUARES ##########
+Dead-end words (10): aue, eww, owo, pst, qis, swy, twp, uwu, vly, yae
+
+--- columns = ANY valid 3-letter CSW24 word : 8 squares (symmetric 0) ---
+  aue / vly / aue   (cols: ava / ulu / eye)
+  pst / aue / pst   (cols: pap / sus / tet)
+  pst / yae / aue   (cols: pya / sau / tee)
+  pst / yae / eww   (cols: pye / saw / tew)
+  swy / aue / pst   (cols: sap / wus / yet)
+  swy / yae / eww   (cols: sye / waw / yew)
+  twp / aue / pst   (cols: tap / wus / pet)
+  twp / yae / eww   (cols: tye / waw / pew)
+
+--- columns = DEAD-END set members (closed) : 0 squares (symmetric 0) ---
+
+########## 4-LETTER DEAD-END WORDS — WORD SQUARES ##########
+Dead-end words (314): aahs, abbs, ajar, albs, anew, anow, areg, arew, asea, awfy, ayus, bevy, bibs, bohs, boxy, brap, brrr, caas, caky, cauf, cavy, cazh, chez, ciao, cigs, coft, coky, coly, cowy, coxy, cubs, cwms, dags, davy, deek, degs, devs, dexy, dibs, difs, divs, dixy, doby, doen, dogy, dohs, dops, dopy, dost, doty, dozy, dsos, duci, duos, duty, dzos, ebbs, eeew, ehed, elhi, elmy, emus, emys, enuf, eoan, euoi, evoe, eyne, eyry, faan, faas, fads, fady, fags, faix, falx, fams, faps, favs, fays, feds, fegs, fehs, fems, fiky, flox, fobs, foen, folx, fops, foxy, foys, fozy, fuds, fugs, fums, gaen, gaks, gapy, gazy, geds, gien, gifs, gjus, goas, goby, goey, govs, gubs, guvs, haen, haes, hazy, hehs, hisn, hiya, hmmm, hobs, hoha, hohs, homy, hugy, huic, hunh, hwan, hyed, hyes, igad, iure, jags, japs, jasy, jaxy, jazy, jeux, jibs, jivy, joky, jols, jots, jows, juds, judy, kaal, kaes, kafs, kaks, kebs, kefs, kifs, koas, kobs, kueh, kuna, kyes, kyus, leke, leku, lire, lolz, lulz, luvs, lyms, maty, mazy, mibs, migs, mips, mixy, mnas, moai, moas, moby, mocs, mods, mopy, mwah, mycs, navy, negs, nevi, nixy, nyed, obvs, orfs, osar, paty, pavs, pfft, pfui, phoh, pipy, pogy, pohs, posy, pruh, psst, ptui, pugh, puky, puly, puny, pwns, pyas, pyes, qats, quep, rebs, rehs, rivo, roux, rucs, ryfe, sabs, sads, sags, sagy, savs, segs, sevs, shhh, sigs, sizy, sjoe, sobs, socs, sogs, soho, sohs, sovs, sris, sugs, sumy, suqs, syed, taky, taos, taus, tavs, tecs, tedy, tefs, tegs, teld, telt, they, tigs, toby, towy, tugs, tuny, tyde, tygs, upsy, uvae, uvas, vags, vaus, vavs, vaws, vibs, vigs, vims, vivo, vogs, voms, vrot, vugs, waah, wady, wavy, waxy, welp, wems, wena, wert, whae, whoa, whot, whys, wiry, wofs, woks, wons, wost, wuds, wyes, yags, yald, yaws, yawy, yays, ybet, yebo, yeow, yeps, yews, ygoe, ympt, yobs, yods, yoks, yows, yuch, yugs, yuks, yuky, ywis, zaps, zeas, zeds, zeks, zeps, zzzs
+
+--- columns = ANY valid 4-letter CSW24 word : 3126 squares (symmetric 27) ---
+  aahs / brap / evoe / dost   (cols: abed / arvo / haos / spet)
+  aahs / brap / lire / eeew   (cols: able / arie / hare / spew)
+  aahs / brap / lire / yald   (cols: ably / aria / harl / sped)
+  aahs / brap / lire / yeow   (cols: ably / arie / haro / spew)
+  aahs / ciao / caky / asea   (cols: acca / aias / hake / soya)
+  aahs / ciao / cavy / asea   (cols: acca / aias / have / soya)
+  aahs / ciao / taky / asea   (cols: acta / aias / hake / soya)
+  aahs / mwah / leke / asea   (cols: amla / awes / hake / shea)
+
+--- columns = DEAD-END set members (closed) : 29 squares (symmetric 27) ---
+  anew / navy / evoe / wyes   (cols: anew / navy / evoe / wyes)  [symmetric]
+  areg / rivo / evoe / goey   (cols: areg / rivo / evoe / goey)  [symmetric]
+  asea / savs / evoe / asea   (cols: asea / savs / evoe / asea)  [symmetric]
+  asea / sevs / evoe / asea   (cols: asea / sevs / evoe / asea)  [symmetric]
+  asea / sovs / evoe / asea   (cols: asea / sovs / evoe / asea)  [symmetric]
+  awfy / whoa / foxy / yays   (cols: awfy / whoa / foxy / yays)  [symmetric]
+  awfy / whoa / fozy / yays   (cols: awfy / whoa / fozy / yays)  [symmetric]
+  brap / rebs / abbs / psst   (cols: brap / rebs / abbs / psst)  [symmetric]
+

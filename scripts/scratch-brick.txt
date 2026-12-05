@@ -1,0 +1,42 @@
+3-letter dead-ends: aue, pst, qis, swy, twp, vly, yae, eww, owo, uwu
+valid bricks (3 dead-end rows + 2 real 3-letter columns): 29
+  of those, all five words are dead-ends: 0
+  have a legal single-tile continuation (NOT dead): 29
+  ...of the all-dead ones, extendable: 0
+  candidates needing deeper check (no single-tile move): 0
+
+single-tile escape cell histogram:
+   (-1,0): 28
+   (-1,1): 1
+
+
+all bricks and their cheapest escape:
+   aue / pst / pst  cols=ups,est  escape=(-1,0)'a'
+   aue / twp / aue  cols=utu,ewe  escape=(-1,0)'a'
+   aue / twp / pst  cols=uts,ewt  escape=(-1,0)'a'
+   aue / twp / yae  cols=uta,ewe  escape=(-1,0)'a'
+   pst / aue / twp  cols=saw,tup  escape=(-1,0)'o'
+   pst / eww / twp  cols=sew,twp  escape=(-1,0)'o'
+   pst / eww / owo  cols=sew,two  escape=(-1,0)'o'
+   pst / owo / twp  cols=sow,twp  escape=(-1,0)'o'
+   pst / owo / owo  cols=sow,two  escape=(-1,0)'o'
+   swy / aue / qis  cols=wai,yus  escape=(-1,0)'a'
+   swy / aue / twp  cols=waw,yup  escape=(-1,0)'a'
+   twp / aue / pst  cols=was,put  escape=(-1,0)'a'
+   twp / aue / qis  cols=wai,pus  escape=(-1,0)'a'
+   twp / aue / swy  cols=waw,puy  escape=(-1,0)'a'
+   twp / aue / twp  cols=waw,pup  escape=(-1,0)'a'
+   vly / aue / twp  cols=law,yup  escape=(-1,1)'b'
+   yae / swy / pst  cols=ass,ewt  escape=(-1,0)'a'
+   yae / twp / pst  cols=ats,ewt  escape=(-1,0)'a'
+   yae / vly / qis  cols=avi,els  escape=(-1,0)'a'
+   yae / yae / pst  cols=ays,eat  escape=(-1,0)'a'
+   yae / uwu / yae  cols=aua,ewe  escape=(-1,0)'a'
+   eww / aue / qis  cols=wai,wus  escape=(-1,0)'a'
+   owo / aue / pst  cols=was,out  escape=(-1,0)'b'
+   owo / aue / qis  cols=wai,ous  escape=(-1,0)'b'
+   owo / aue / twp  cols=waw,oup  escape=(-1,0)'b'
+   owo / owo / pst  cols=wos,owt  escape=(-1,0)'b'
+   owo / owo / owo  cols=wow,owo  escape=(-1,0)'b'
+   owo / uwu / pst  cols=wus,owt  escape=(-1,0)'b'
+   uwu / owo / uwu  cols=wow,uwu  escape=(-1,0)'g'

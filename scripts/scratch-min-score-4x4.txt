@@ -1,0 +1,81 @@
+minimum construction score with OPTIMAL blank usage (up to 2 blanks)
+
+anew / navy / evoe / wyes
+   min score 63   blanks: w@0,3 v@1,2   16 premium layouts, 137 blank sets
+   premiums touched: nDW nDL vDL eTL
+areg / rivo / evoe / goey   ->  NOT BUILDABLE
+asea / savs / evoe / asea
+   min score 39   blanks: v@1,2 v@2,1   16 premium layouts, 137 blank sets
+   premiums touched: sDW sDL vDL eTL
+asea / sevs / evoe / asea
+   min score 39   blanks: v@1,2 v@2,1   16 premium layouts, 137 blank sets
+   premiums touched: sDW sDL vDL eTL
+asea / sovs / evoe / asea
+   min score 39   blanks: v@1,2 v@2,1   16 premium layouts, 137 blank sets
+   premiums touched: sDW sDL vDL eTL
+awfy / whoa / foxy / yays
+   min score 111   blanks: y@0,3 y@3,0   16 premium layouts, 7 blank sets
+   premiums touched: yDW oDL oTL yDW
+awfy / whoa / fozy / yays   ->  NOT BUILDABLE
+brap / rebs / abbs / psst
+   min score 54   blanks: b@0,0 b@1,2   16 premium layouts, 7 blank sets
+   premiums touched: rDW rDL bDL sTL
+deek / eyne / enuf / kefs
+   min score 62   blanks: k@0,3 f@2,3   16 premium layouts, 32 blank sets
+   premiums touched: eDW eDL nDL fTL
+eeew / evoe / eoan / wena
+   min score 43   blanks: w@0,3 v@1,1   16 premium layouts, 137 blank sets
+   premiums touched: eDW vDL eDL eTL
+fady / asea / dexy / yays
+   min score 77   blanks: y@0,3 y@3,0   16 premium layouts, 7 blank sets
+   premiums touched: yDW eDL eTL yDW
+gjus / jivy / uvae / syed
+   min score 84   blanks: j@0,1 j@1,0   16 premium layouts, 32 blank sets
+   premiums touched: uDW iDL yDL uTL
+hyed / yebo / ebbs / dost
+   min score 68   blanks: y@0,1 b@1,2   16 premium layouts, 46 blank sets
+   premiums touched: yTL bDL sDW sDL
+maty / asea / tedy / yays
+   min score 58   blanks: y@0,3 y@2,3   16 premium layouts, 7 blank sets
+   premiums touched: aDW aDL eDL yTL
+nyed / yebo / ebbs / dost
+   min score 62   blanks: y@0,1 b@1,2   16 premium layouts, 46 blank sets
+   premiums touched: yTL bDL sDW sDL
+paty / asea / tedy / yays
+   min score 58   blanks: y@0,3 y@2,3   16 premium layouts, 7 blank sets
+   premiums touched: aDW aDL eDL yTL
+qats / asea / teld / sads
+   min score 40   blanks: q@0,0 t@0,2   16 premium layouts, 137 blank sets
+   premiums touched: tTL sDL tDW aDL
+shhh / hmmm / hmmm / hmmm
+   min score 141   blanks: none   16 premium layouts, 1 blank sets
+   premiums touched: hDW hDL mDL mTL
+sjoe / jasy / osar / eyry
+   min score 64   blanks: j@0,1 y@1,3   16 premium layouts, 7 blank sets
+   premiums touched: oDW aDL yDL oTL
+syed / yebo / ebbs / dost
+   min score 62   blanks: y@0,1 b@1,2   16 premium layouts, 46 blank sets
+   premiums touched: yTL bDL sDW sDL
+tecs / elhi / chez / sizy
+   min score 72   blanks: z@2,3 z@3,2   16 premium layouts, 32 blank sets
+   premiums touched: eDW eDL hDL zTL
+tefs / euoi / lolz / dixy
+   min score 54   blanks: z@2,3 x@3,2   16 premium layouts, 137 blank sets
+   premiums touched: eDL eDW oDL xTL
+teld / euoi / folx / sizy
+   min score 54   blanks: x@2,3 z@3,2   16 premium layouts, 137 blank sets
+   premiums touched: eDW eDL oDL xTL
+they / hiya / eyry / yays   ->  NOT BUILDABLE
+wady / asea / dexy / yays
+   min score 77   blanks: y@0,3 y@3,0   16 premium layouts, 7 blank sets
+   premiums touched: yDW eDL eTL yDW
+whys / hugy / ygoe / syed
+   min score 83   blanks: y@0,2 y@3,1   16 premium layouts, 7 blank sets
+   premiums touched: yDL yDW oDL yTL
+yuch / uvae / cazh / hehs
+   min score 104   blanks: h@2,3 h@3,2   16 premium layouts, 7 blank sets
+   premiums touched: uTL aDL hDW hDL
+welp / emus / luvs / psst
+   min score 53   blanks: w@0,0 v@2,2   16 premium layouts, 137 blank sets
+   premiums touched: eDW eDL uDL sTL
+welp / emys / lyms / psst   ->  NOT BUILDABLE

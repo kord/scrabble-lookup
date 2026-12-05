@@ -1,0 +1,9 @@
+=== exhaustive search: every shape with <=13 tiles, bbox area <=20, <=10 holes, only 4x5 ===
+  4x5: candidates 21227 survivors 508 dead 0 (4m09s)
+
+hole-sets generated: 21,760 / 556,206 (3.9%)
+candidate shapes (tight bbox): 21227
+shapes that pass the edge propagation: 508
+searched: 508   truncated: 18   max DFS nodes on one shape: 400001   total leaves reached: 2184
+DEAD BOARDS FOUND: 0
+time: 248.9s  *** TIME LIMIT REACHED - partial result ***

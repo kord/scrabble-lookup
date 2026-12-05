@@ -1,0 +1,54 @@
+=== the tiny sets that do the pruning ===
+letters never word-initial  (len 2..8): NONE
+letters never word-final    (len 2..8): NONE
+len 2: words=   127  noPrefixExt=     1  noSuffixExt=     2  both=     1
+len 3: words=  1351  noPrefixExt=    42  noSuffixExt=   218  both=    10
+len 4: words=  5662  noPrefixExt=  1021  noSuffixExt=  2091  both=   314
+len 5: words= 13018  noPrefixExt=  5205  noSuffixExt=  7419  both=  2799
+2-letter words usable at a left/top edge (noSuffixExt): qi xu
+2-letter words usable at a right/bottom edge (noPrefixExt): xu
+
+=== propagation only: how many shapes survive? ===
+box      candidates   survivors
+2x2               7           1
+2x3              32           1
+2x4             118           1
+2x5             313           2
+2x6             683           4
+2x7            1314           7
+2x8            2305          10
+2x9            3605          10
+3x3             228          16
+3x4             772          48
+3x5            1915         132
+3x6            3844         258
+4x4            2512         111
+TOTAL         17648         601
+propagation time: 0.2s
+
+first survivors (shapes that still need a real search):
+   2x2: ## / ##
+   2x3: ### / ###
+   2x4: #### / ####
+   2x5: ##### / #####
+   2x5: ##.## / ##.##
+   2x6: ###### / ######
+   2x6: ##.### / ##.###
+   2x6: ###.## / ###.##
+   2x6: ##..## / ##..##
+   2x7: ####### / #######
+   2x7: ##.#### / ##.####
+   2x7: ###.### / ###.###
+   2x7: ####.## / ####.##
+   2x7: ##..### / ##..###
+   2x7: ##.#.## / ##.#.##
+   2x7: ###..## / ###..##
+   2x8: ##.##### / ##.#####
+   2x8: ###.#### / ###.####
+   2x8: ####.### / ####.###
+   2x8: #####.## / #####.##
+   2x8: ##..#### / ##..####
+   2x8: ##.#.### / ##.#.###
+   2x8: ##.##.## / ##.##.##
+   2x8: ###..### / ###..###
+   2x8: ###.#.## / ###.#.##

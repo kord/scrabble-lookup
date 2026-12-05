@@ -1,0 +1,33 @@
+=== v4 sweep: tiles<=13, bbox area<=22, holes<=12 ===
+  2x2: candidates 7 survivors 0 dead 0 (0h00m00s)
+  2x3: candidates 32 survivors 0 dead 0 (0h00m00s)
+  2x4: candidates 136 survivors 0 dead 0 (0h00m00s)
+  2x5: candidates 560 survivors 0 dead 0 (0h00m00s)
+  2x6: candidates 2272 survivors 0 dead 0 (0h00m00s)
+  2x7: candidates 9151 survivors 0 dead 0 (0h00m00s)
+  2x8: candidates 36559 survivors 0 dead 0 (0h00m01s)
+  2x9: candidates 141234 survivors 0 dead 0 (0h00m02s)
+  2x10: candidates 498944 survivors 0 dead 0 (0h00m08s)
+  2x11: candidates 1486426 survivors 0 dead 0 (0h00m26s)
+  3x3: candidates 322 survivors 0 dead 0 (0h00m00s)
+  3x4: candidates 2852 survivors 0 dead 0 (0h00m00s)
+  3x5: candidates 23926 survivors 0 dead 0 (0h00m01s)
+  3x6: candidates 188825 survivors 0 dead 0 (0h00m03s)
+  3x7: candidates 1198277 survivors 0 dead 0 (0h00m19s)
+  4x4: candidates 51281 survivors 0 dead 5 (0h00m26s)
+  4x5: candidates 743272 survivors 0 dead 4 (0h05m27s)
+
+hole-sets generated: 6,372,557 / 6,372,557 (100.00%)
+candidate shapes (tight bbox): 4384076
+ranked survivors: 11669   inconclusive: 0   max DFS nodes: 97039   leaves: 16171
+DEAD BOARDS FOUND: 9
+   4x4 tiles=11: ..c. / .ois / ciao / .sox  [valid=true]
+   4x4 tiles=11: heh. / eeew / heh. / .w..  [valid=true]
+   4x4 tiles=10: .j.. / jeux / .uwu / .xu.  [valid=true]
+   4x4 tiles=10: .fy. / faan / yae. / .n..  [valid=true]
+   4x4 tiles=9: .q.. / qis. / .sox / ..xu  [valid=true]
+   4x5 tiles=13: .fe.. / kaes. / .dewy / .swy.  [valid=true]
+   4x5 tiles=12: ..c.. / .ois. / jiaos / .sox.  [valid=true]
+   4x5 tiles=12: .j... / kaes. / .pews / .swy.  [valid=true]
+   4x5 tiles=12: .sez. / aweel / .yea. / ..w..  [valid=true]
+time: 0h06m52s  (complete)

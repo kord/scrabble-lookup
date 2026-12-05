@@ -1,0 +1,273 @@
+dead solid 4x4 boards: 29
+
+board                              blanks  constructable  fewestPlays
+anew / navy / evoe / wyes   0       yes           5
+areg / rivo / evoe / goey   0       NO            -
+asea / savs / evoe / asea   0       yes           6
+asea / sevs / evoe / asea   0       yes           6
+asea / sovs / evoe / asea   0       yes           5
+awfy / whoa / foxy / yays   2       yes           5
+awfy / whoa / fozy / yays   2       NO            -
+brap / rebs / abbs / psst   2       yes           5
+deek / eyne / enuf / kefs   1       yes           7
+eeew / evoe / eoan / wena   0       yes           5
+fady / asea / dexy / yays   2       yes           5
+gjus / jivy / uvae / syed   1       yes           5
+hyed / yebo / ebbs / dost   1       yes           6
+maty / asea / tedy / yays   2       yes           5
+nyed / yebo / ebbs / dost   1       yes           6
+paty / asea / tedy / yays   2       yes           5
+qats / asea / teld / sads   0       yes           5
+shhh / hmmm / hmmm / hmmm   11      yes           4
+sjoe / jasy / osar / eyry   2       yes           6
+syed / yebo / ebbs / dost   1       yes           6
+tecs / elhi / chez / sizy   1       yes           5
+tefs / euoi / lolz / dixy   0       yes           6
+teld / euoi / folx / sizy   0       yes           6
+they / hiya / eyry / yays   4       NO            -
+wady / asea / dexy / yays   2       yes           5
+whys / hugy / ygoe / syed   2       yes           5
+yuch / uvae / cazh / hehs   2       yes           5
+welp / emus / luvs / psst   0       yes           6
+welp / emys / lyms / psst   0       NO            -
+
+constructable with tile inventory (+2 blanks): 24
+   anew / navy / evoe / wyes   (blanks 0, fewest plays 5)
+   asea / savs / evoe / asea   (blanks 0, fewest plays 6)
+   asea / sevs / evoe / asea   (blanks 0, fewest plays 6)
+   asea / sovs / evoe / asea   (blanks 0, fewest plays 5)
+   awfy / whoa / foxy / yays   (blanks 2, fewest plays 5)
+   brap / rebs / abbs / psst   (blanks 2, fewest plays 5)
+   deek / eyne / enuf / kefs   (blanks 1, fewest plays 7)
+   eeew / evoe / eoan / wena   (blanks 0, fewest plays 5)
+   fady / asea / dexy / yays   (blanks 2, fewest plays 5)
+   gjus / jivy / uvae / syed   (blanks 1, fewest plays 5)
+   hyed / yebo / ebbs / dost   (blanks 1, fewest plays 6)
+   maty / asea / tedy / yays   (blanks 2, fewest plays 5)
+   nyed / yebo / ebbs / dost   (blanks 1, fewest plays 6)
+   paty / asea / tedy / yays   (blanks 2, fewest plays 5)
+   qats / asea / teld / sads   (blanks 0, fewest plays 5)
+   sjoe / jasy / osar / eyry   (blanks 2, fewest plays 6)
+   syed / yebo / ebbs / dost   (blanks 1, fewest plays 6)
+   tecs / elhi / chez / sizy   (blanks 1, fewest plays 5)
+   tefs / euoi / lolz / dixy   (blanks 0, fewest plays 6)
+   teld / euoi / folx / sizy   (blanks 0, fewest plays 6)
+   wady / asea / dexy / yays   (blanks 2, fewest plays 5)
+   whys / hugy / ygoe / syed   (blanks 2, fewest plays 5)
+   yuch / uvae / cazh / hehs   (blanks 2, fewest plays 5)
+   welp / emus / luvs / psst   (blanks 0, fewest plays 6)
+
+minimum total score over all centre-aligned placements and build orders:
+
+  anew / navy / evoe / wyes  ->  MINIMUM 85 points (orientation 0, blanks on [])
+      play 1: G8=n H8=a
+      play 2: G7=a
+      play 3: G9=e G10=w
+      play 4: H10=y I10=e J10=s
+      play 5: H7=n I7=e J7=w
+      play 6: J8=y J9=e
+      play 7: I8=v I9=o
+      play 8: H9=v
+
+  asea / savs / evoe / asea  ->  MINIMUM 63 points (orientation 0, blanks on [])
+      play 1: H8=e H9=a
+      play 2: I9=s J9=e K9=a
+      play 3: K8=e
+      play 4: H6=a H7=s
+      play 5: I6=s J6=e K6=a
+      play 6: J7=v J8=o
+      play 7: I7=a I8=v
+      play 8: K7=s
+
+  asea / sevs / evoe / asea  ->  MINIMUM 63 points (orientation 0, blanks on [])
+      play 1: H8=e H9=a
+      play 2: I9=s J9=e K9=a
+      play 3: K8=e
+      play 4: H6=a H7=s
+      play 5: I6=s J6=e K6=a
+      play 6: J7=v J8=o
+      play 7: I7=e I8=v
+      play 8: K7=s
+
+  asea / sovs / evoe / asea  ->  MINIMUM 58 points (orientation 0, blanks on [])
+      play 1: H6=a H7=s H8=e H9=a
+      play 2: I7=o
+      play 3: I6=s J6=e K6=a
+      play 4: K7=s K8=e K9=a
+      play 5: I9=s J9=e
+      play 6: J7=v J8=o
+      play 7: I8=v
+
+  awfy / whoa / foxy / yays  ->  MINIMUM 111 points (orientation 0, blanks on [3,12])
+      play 1: H8=y I8=a
+      play 2: H5=a H6=w H7=f
+      play 3: I6=h J6=o K6=a
+      play 4: K5=y
+      play 5: J8=y K8=s
+      play 6: I7=o J7=x K7=y
+      play 7: I5=w J5=f
+
+  brap / rebs / abbs / psst  ->  MINIMUM 54 points (orientation 0, blanks on [0,6])
+      play 1: H7=b H8=r H9=a
+      play 2: I7=r J7=a K7=p
+      play 3: K8=s K9=s K10=t
+      play 4: H10=p I10=s J10=s
+      play 5: I8=e I9=b
+      play 6: J8=b J9=b
+
+  deek / eyne / enuf / kefs  ->  MINIMUM 75 points (orientation 0, blanks on [3])
+      play 1: G8=k H8=e I8=f J8=s
+      play 2: G5=d G6=e G7=e
+      play 3: H7=n
+      play 4: H5=e I5=e J5=k
+      play 5: J6=e J7=f
+      play 6: I6=n I7=u
+      play 7: H6=y
+
+  eeew / evoe / eoan / wena  ->  MINIMUM 62 points (orientation 0, blanks on [])
+      play 1: H8=n I8=a
+      play 2: I5=w I6=e I7=n
+      play 3: F5=e G5=e H5=e
+      play 4: F6=e F7=e F8=w
+      play 5: G7=o H7=a
+      play 6: G8=e
+      play 7: G6=v H6=o
+
+  fady / asea / dexy / yays  ->  MINIMUM 77 points (orientation 0, blanks on [3,12])
+      play 1: H8=y I8=a
+      play 2: H5=f H6=a H7=d
+      play 3: I6=s J6=e K6=a
+      play 4: K5=y
+      play 5: I5=a J5=d
+      play 6: J8=y K8=s
+      play 7: I7=e J7=x K7=y
+
+  gjus / jivy / uvae / syed  ->  MINIMUM 96 points (orientation 0, blanks on [1])
+      play 1: H8=u H9=s
+      play 2: I9=y J9=e K9=d
+      play 3: J8=a
+      play 4: K6=s K7=y K8=e
+      play 5: H6=g I6=j J6=u
+      play 6: I7=i I8=v
+      play 7: J7=v
+      play 8: H7=j
+
+  hyed / yebo / ebbs / dost  ->  MINIMUM 77 points (orientation 0, blanks on [10])
+      play 1: G8=d H8=o
+      play 2: G5=h G6=y G7=e
+      play 3: H5=y I5=e J5=d
+      play 4: J6=o J7=s J8=t
+      play 5: H7=b I7=b
+      play 6: H6=e I6=b
+      play 7: I8=s
+
+  maty / asea / tedy / yays  ->  MINIMUM 58 points (orientation 0, blanks on [3,11])
+      play 1: H7=m H8=a H9=t H10=y
+      play 2: I10=a J10=y K10=s
+      play 3: I7=a J7=t K7=y
+      play 4: K8=a K9=y
+      play 5: I8=s J8=e
+      play 6: I9=e J9=d
+
+  nyed / yebo / ebbs / dost  ->  MINIMUM 71 points (orientation 0, blanks on [10])
+      play 1: G8=d H8=o
+      play 2: G5=n G6=y G7=e
+      play 3: H5=y I5=e J5=d
+      play 4: J6=o J7=s J8=t
+      play 5: H7=b I7=b
+      play 6: H6=e I6=b
+      play 7: I8=s
+
+  paty / asea / tedy / yays  ->  MINIMUM 58 points (orientation 0, blanks on [3,11])
+      play 1: H7=p H8=a H9=t H10=y
+      play 2: I10=a J10=y K10=s
+      play 3: I7=a J7=t K7=y
+      play 4: K8=a K9=y
+      play 5: I8=s J8=e
+      play 6: I9=e J9=d
+
+  qats / asea / teld / sads  ->  MINIMUM 68 points (orientation 0, blanks on [])
+      play 1: G8=s H8=a I8=d J8=s
+      play 2: G5=q G6=a G7=t
+      play 3: H5=a I5=t J5=s
+      play 4: J6=a J7=d
+      play 5: H6=s I6=e
+      play 6: H7=e I7=l
+
+  sjoe / jasy / osar / eyry  ->  MINIMUM 64 points (orientation 0, blanks on [1,7])
+      play 1: H6=s H7=j H8=o H9=e
+      play 2: I6=j J6=o K6=e
+      play 3: K7=y K8=r K9=y
+      play 4: I9=y J9=r
+      play 5: I7=a I8=s
+      play 6: J7=s J8=a
+
+  syed / yebo / ebbs / dost  ->  MINIMUM 71 points (orientation 0, blanks on [10])
+      play 1: G8=d H8=o
+      play 2: G5=s G6=y G7=e
+      play 3: H5=y I5=e J5=d
+      play 4: J6=o J7=s J8=t
+      play 5: H7=b I7=b
+      play 6: H6=e I6=b
+      play 7: I8=s
+
+  tecs / elhi / chez / sizy  ->  MINIMUM 92 points (orientation 0, blanks on [11])
+      play 1: H7=t H8=e
+      play 2: I7=e J7=c K7=s
+      play 3: K8=i K9=z K10=y
+      play 4: H10=s I10=i J10=z
+      play 5: I8=l I9=h
+      play 6: H9=c
+      play 7: J8=h J9=e
+
+  tefs / euoi / lolz / dixy  ->  MINIMUM 95 points (orientation 0, blanks on [])
+      play 1: G8=o H8=i
+      play 2: E7=t F7=e G7=l H7=d
+      play 3: E8=e E9=f E10=s
+      play 4: F10=i G10=z H10=y
+      play 5: F9=o G9=l H9=x
+      play 6: F8=u
+
+  teld / euoi / folx / sizy  ->  MINIMUM 95 points (orientation 0, blanks on [])
+      play 1: H7=o H8=i
+      play 2: G5=t G6=e G7=l G8=d
+      play 3: H5=e I5=f J5=s
+      play 4: J6=i J7=z J8=y
+      play 5: I6=o I7=l I8=x
+      play 6: H6=u
+
+  wady / asea / dexy / yays  ->  MINIMUM 77 points (orientation 0, blanks on [3,12])
+      play 1: H8=y I8=a
+      play 2: H5=w H6=a H7=d
+      play 3: I6=s J6=e K6=a
+      play 4: K5=y
+      play 5: I5=a J5=d
+      play 6: J8=y K8=s
+      play 7: I7=e J7=x K7=y
+
+  whys / hugy / ygoe / syed  ->  MINIMUM 83 points (orientation 0, blanks on [2,13])
+      play 1: G8=s H8=y I8=e J8=d
+      play 2: G5=w G6=h G7=y
+      play 3: H5=h I5=y J5=s
+      play 4: I6=g I7=o
+      play 5: H6=u H7=g
+      play 6: J6=y J7=e
+
+  yuch / uvae / cazh / hehs  ->  MINIMUM 104 points (orientation 0, blanks on [11,14])
+      play 1: G8=e H8=h I8=s
+      play 2: F5=y F6=u F7=c F8=h
+      play 3: G5=u H5=c I5=h
+      play 4: H6=a H7=z
+      play 5: G7=a
+      play 6: I6=e I7=h
+      play 7: G6=v
+
+  welp / emus / luvs / psst  ->  MINIMUM 76 points (orientation 0, blanks on [])
+      play 1: H8=s I8=t
+      play 2: F8=p G8=s
+      play 3: F5=w F6=e F7=l
+      play 4: G5=e H5=l I5=p
+      play 5: H6=u H7=v
+      play 6: G7=u
+      play 7: I6=s I7=s
+      play 8: G6=m

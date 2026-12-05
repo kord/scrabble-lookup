@@ -1,0 +1,85 @@
+Dictionary: CSW24 (280,887 words)
+
+########## 3-LETTER CLOSED SQUARES (rows & cols both dead-ends) ##########
+closed squares: 0
+continuation-play totals histogram (total: count): {}
+squares with 0-4 continuation plays: 0
+
+########## 4-LETTER CLOSED SQUARES (rows & cols both dead-ends) ##########
+closed squares: 29
+continuation-play totals histogram (total: count): {"0":7,"2":2,"4":1,"8":1,"12":1,"14":1,"20":1,"24":1,"30":3,"32":3,"34":1,"36":1,"58":1,"60":3,"66":1,"68":1}
+squares with 0-4 continuation plays: 10
+
+  [0 plays] [symmetric]  rows: awfy / whoa / foxy / yays
+      a w f y
+      w h o a
+      f o x y
+      y a y s
+      awfy(row:0)  whoa(row:0)  foxy(row:0)  yays(row:0)  awfy(col:0)  whoa(col:0)  foxy(col:0)  yays(col:0)
+
+  [0 plays] [symmetric]  rows: awfy / whoa / fozy / yays
+      a w f y
+      w h o a
+      f o z y
+      y a y s
+      awfy(row:0)  whoa(row:0)  fozy(row:0)  yays(row:0)  awfy(col:0)  whoa(col:0)  fozy(col:0)  yays(col:0)
+
+  [0 plays] [symmetric]  rows: gjus / jivy / uvae / syed
+      g j u s
+      j i v y
+      u v a e
+      s y e d
+      gjus(row:0)  jivy(row:0)  uvae(row:0)  syed(row:0)  gjus(col:0)  jivy(col:0)  uvae(col:0)  syed(col:0)
+
+  [0 plays] [symmetric]  rows: shhh / hmmm / hmmm / hmmm
+      s h h h
+      h m m m
+      h m m m
+      h m m m
+      shhh(row:0)  hmmm(row:0)  hmmm(row:0)  hmmm(row:0)  shhh(col:0)  hmmm(col:0)  hmmm(col:0)  hmmm(col:0)
+
+  [0 plays] [symmetric]  rows: tecs / elhi / chez / sizy
+      t e c s
+      e l h i
+      c h e z
+      s i z y
+      tecs(row:0)  elhi(row:0)  chez(row:0)  sizy(row:0)  tecs(col:0)  elhi(col:0)  chez(col:0)  sizy(col:0)
+
+  [0 plays] [symmetric]  rows: they / hiya / eyry / yays
+      t h e y
+      h i y a
+      e y r y
+      y a y s
+      they(row:0)  hiya(row:0)  eyry(row:0)  yays(row:0)  they(col:0)  hiya(col:0)  eyry(col:0)  yays(col:0)
+
+  [0 plays] [symmetric]  rows: yuch / uvae / cazh / hehs
+      y u c h
+      u v a e
+      c a z h
+      h e h s
+      yuch(row:0)  uvae(row:0)  cazh(row:0)  hehs(row:0)  yuch(col:0)  uvae(col:0)  cazh(col:0)  hehs(col:0)
+
+  [2 plays]  rows: tefs / euoi / lolz / dixy
+      t e f s
+      e u o i
+      l o l z
+      d i x y
+      tefs(row:0)  euoi(row:0)  lolz(row:0)  dixy(row:0)  teld(col:2)  euoi(col:0)  folx(col:0)  sizy(col:0)
+      continuation words: hoteldom, hoteldoms
+
+  [2 plays]  rows: teld / euoi / folx / sizy
+      t e l d
+      e u o i
+      f o l x
+      s i z y
+      teld(row:2)  euoi(row:0)  folx(row:0)  sizy(row:0)  tefs(col:0)  euoi(col:0)  lolz(col:0)  dixy(col:0)
+      continuation words: hoteldom, hoteldoms
+
+  [4 plays] [symmetric]  rows: eeew / evoe / eoan / wena
+      e e e w
+      e v o e
+      e o a n
+      w e n a
+      eeew(row:0)  evoe(row:0)  eoan(row:2)  wena(row:0)  eeew(col:0)  evoe(col:0)  eoan(col:2)  wena(col:0)
+      continuation words: neoanthropic, palaeoanthropic
+

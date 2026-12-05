@@ -1,0 +1,4 @@
+3-letter dead-ends: aue, pst, qis, swy, twp, vly, yae, eww, owo, uwu
+valid staircases (rows from dead-ends, connectors valid): 14
+  have a legal single-tile continuation (NOT dead): 14
+  candidates needing deeper check (no single-tile move): 0

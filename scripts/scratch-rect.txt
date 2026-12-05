@@ -1,0 +1,11 @@
+dead-ends: 2-letter=1  3-letter=10  4-letter=314  5-letter=2790
+2-letter dead-ends: xu
+v-containing 3-letter dead-ends: vly
+v-containing 4-letter dead-ends (count): 35
+
+3x3 solid dead-end rectangles: 0
+
+3x4 solid dead-end rectangles: 0
+
+4x3 solid dead-end rectangles: 0
+

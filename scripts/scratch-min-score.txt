@@ -1,0 +1,8 @@
+minimum construction score with OPTIMAL blank usage (up to 2 blanks)
+
+asea sovs evoe asea
+   min score 35   blanks: v@1,2 v@2,1   16 premium layouts, 137 blank sets
+   premiums touched: aDW vDL vTL aDW
+brap rebs abbs psst
+   min score 51   blanks: b@0,0 b@1,2   16 premium layouts, 7 blank sets
+   premiums touched: rDW rDL bDL sTL

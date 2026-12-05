@@ -1,0 +1,191 @@
+========================================================
+Square: awfy / whoa / foxy / yays
+valid first-move words available: 32
+BUILDABLE via legal plays: YES  (5 plays)
+  Play sequence:
+   1. place a@(0,0) w@(0,1) f@(0,2) y@(0,3)
+        a w f y
+        . . . .
+        . . . .
+        . . . .
+   2. place w@(1,0) f@(2,0) y@(3,0)
+        a w f y
+        w . . .
+        f . . .
+        y . . .
+   3. place o@(2,1) x@(2,2) y@(2,3)
+        a w f y
+        w . . .
+        f o x y
+        y . . .
+   4. place h@(1,1) o@(1,2) a@(1,3)
+        a w f y
+        w h o a
+        f o x y
+        y . . .
+   5. place a@(3,1) y@(3,2) s@(3,3)
+        a w f y
+        w h o a
+        f o x y
+        y a y s
+
+========================================================
+Square: awfy / whoa / fozy / yays
+valid first-move words available: 26
+BUILDABLE via legal plays: no
+
+========================================================
+Square: gjus / jivy / uvae / syed
+valid first-move words available: 28
+BUILDABLE via legal plays: YES  (5 plays)
+  Play sequence:
+   1. place s@(3,0) y@(3,1) e@(3,2)
+        . . . .
+        . . . .
+        . . . .
+        s y e .
+   2. place j@(0,1) i@(1,1) v@(2,1)
+        . j . .
+        . i . .
+        . v . .
+        s y e .
+   3. place s@(0,3) y@(1,3) e@(2,3) d@(3,3)
+        . j . s
+        . i . y
+        . v . e
+        s y e d
+   4. place u@(0,2) v@(1,2) a@(2,2)
+        . j u s
+        . i v y
+        . v a e
+        s y e d
+   5. place g@(0,0) j@(1,0) u@(2,0)
+        g j u s
+        j i v y
+        u v a e
+        s y e d
+
+========================================================
+Square: shhh / hmmm / hmmm / hmmm
+valid first-move words available: 42
+BUILDABLE via legal plays: YES  (4 plays)
+  Play sequence:
+   1. place s@(0,0) h@(0,1) h@(0,2) h@(0,3)
+        s h h h
+        . . . .
+        . . . .
+        . . . .
+   2. place h@(1,0) m@(1,1) m@(1,2) m@(1,3)
+        s h h h
+        h m m m
+        . . . .
+        . . . .
+   3. place h@(2,0) m@(2,1) m@(2,2) m@(2,3)
+        s h h h
+        h m m m
+        h m m m
+        . . . .
+   4. place h@(3,0) m@(3,1) m@(3,2) m@(3,3)
+        s h h h
+        h m m m
+        h m m m
+        h m m m
+
+========================================================
+Square: tecs / elhi / chez / sizy
+valid first-move words available: 24
+BUILDABLE via legal plays: YES  (5 plays)
+  Play sequence:
+   1. place t@(0,0) e@(0,1) c@(0,2)
+        t e c .
+        . . . .
+        . . . .
+        . . . .
+   2. place e@(1,0) c@(2,0) s@(3,0)
+        t e c .
+        e . . .
+        c . . .
+        s . . .
+   3. place l@(1,1) h@(2,1) i@(3,1)
+        t e c .
+        e l . .
+        c h . .
+        s i . .
+   4. place s@(0,3) i@(1,3) z@(2,3) y@(3,3)
+        t e c s
+        e l . i
+        c h . z
+        s i . y
+   5. place h@(1,2) e@(2,2) z@(3,2)
+        t e c s
+        e l h i
+        c h e z
+        s i z y
+
+========================================================
+Square: they / hiya / eyry / yays
+valid first-move words available: 26
+BUILDABLE via legal plays: no
+
+========================================================
+Square: yuch / uvae / cazh / hehs
+valid first-move words available: 28
+BUILDABLE via legal plays: YES  (5 plays)
+  Play sequence:
+   1. place y@(0,0) u@(0,1) c@(0,2) h@(0,3)
+        y u c h
+        . . . .
+        . . . .
+        . . . .
+   2. place u@(1,0) c@(2,0) h@(3,0)
+        y u c h
+        u . . .
+        c . . .
+        h . . .
+   3. place a@(2,1) z@(2,2) h@(2,3)
+        y u c h
+        u . . .
+        c a z h
+        h . . .
+   4. place v@(1,1) a@(1,2) e@(1,3)
+        y u c h
+        u v a e
+        c a z h
+        h . . .
+   5. place e@(3,1) h@(3,2) s@(3,3)
+        y u c h
+        u v a e
+        c a z h
+        h e h s
+
+========================================================
+Square: eeew / evoe / eoan / wena
+valid first-move words available: 32
+BUILDABLE via legal plays: YES  (5 plays)
+  Play sequence:
+   1. place e@(0,0) e@(0,1) e@(0,2) w@(0,3)
+        e e e w
+        . . . .
+        . . . .
+        . . . .
+   2. place e@(1,3)
+        e e e w
+        . . . e
+        . . . .
+        . . . .
+   3. place e@(2,0) o@(2,1) a@(2,2) n@(2,3)
+        e e e w
+        . . . e
+        e o a n
+        . . . .
+   4. place w@(3,0) e@(3,1) n@(3,2) a@(3,3)
+        e e e w
+        . . . e
+        e o a n
+        w e n a
+   5. place e@(1,0) v@(1,1) o@(1,2)
+        e e e w
+        e v o e
+        e o a n
+        w e n a
+

@@ -1,0 +1,134 @@
+sweep v4: area<=22 tiles<=13 holes<=12 | 17 boxes | 6,372,557 hole-sets | deadline 4h00m00s | budget 3,000,000 nodes/shape
+[0h00m00s] 0.00% 0/6,372,557 | starting | cand=0 surv=0 dead=0 trunc=0 | 0/s | eta 0h00m00s
+  2x2: candidates 7 survivors 0 dead 0 (0h00m00s)
+[0h00m00s] 0.00% 11/6,372,557 | 2x2 k=2 (2 tiles) | cand=7 surv=1 dead=0 trunc=0 | 611/s | eta 2h53m48s
+  2x3: candidates 32 survivors 0 dead 0 (0h00m00s)
+[0h00m00s] 0.00% 68/6,372,557 | 2x3 k=4 (2 tiles) | cand=39 surv=2 dead=0 trunc=0 | 3400/s | eta 0h31m14s
+  2x4: candidates 136 survivors 0 dead 0 (0h00m00s)
+[0h00m00s] 0.00% 315/6,372,557 | 2x4 k=6 (2 tiles) | cand=175 surv=3 dead=0 trunc=0 | 11250/s | eta 0h09m26s
+  2x5: candidates 560 survivors 0 dead 0 (0h00m00s)
+[0h00m00s] 0.02% 1,328/6,372,557 | 2x5 k=8 (2 tiles) | cand=735 surv=5 dead=0 trunc=0 | 32390/s | eta 0h03m17s
+  2x6: candidates 2272 survivors 0 dead 0 (0h00m00s)
+[0h00m00s] 0.08% 5,411/6,372,557 | 2x6 k=10 (2 tiles) | cand=3,007 surv=9 dead=0 trunc=0 | 67638/s | eta 0h01m34s
+  2x7: candidates 9151 survivors 0 dead 0 (0h00m00s)
+[0h00m00s] 0.34% 21,779/6,372,557 | 2x7 k=12 (2 tiles) | cand=12,158 surv=16 dead=0 trunc=0 | 91126/s | eta 0h01m10s
+  2x8: candidates 36559 survivors 0 dead 0 (0h00m01s)
+[0h00m01s] 1.36% 86,481/6,372,557 | 2x8 k=12 (4 tiles) | cand=48,717 surv=27 dead=0 trunc=0 | 107297/s | eta 0h00m59s
+  2x9: candidates 141234 survivors 0 dead 0 (0h00m02s)
+[0h00m03s] 5.21% 331,961/6,372,557 | 2x9 k=12 (6 tiles) | cand=189,951 surv=43 dead=0 trunc=0 | 114548/s | eta 0h00m53s
+[0h00m08s] 12.96% 826,112/6,372,557 | 2x10 k=10 (10 tiles) | cand=511,572 surv=58 dead=0 trunc=0 | 104584/s | eta 0h00m53s
+  2x10: candidates 498944 survivors 0 dead 0 (0h00m08s)
+[0h00m11s] 18.55% 1,182,097/6,372,557 | 2x10 k=12 (8 tiles) | cand=688,895 surv=65 dead=0 trunc=0 | 106948/s | eta 0h00m49s
+[0h00m16s] 25.18% 1,604,352/6,372,557 | 2x11 k=9 (13 tiles) | cand=981,621 surv=65 dead=0 trunc=0 | 99928/s | eta 0h00m48s
+[0h00m21s] 32.84% 2,092,800/6,372,557 | 2x11 k=10 (12 tiles) | cand=1,274,946 surv=65 dead=0 trunc=0 | 99392/s | eta 0h00m43s
+[0h00m26s] 40.75% 2,597,120/6,372,557 | 2x11 k=11 (11 tiles) | cand=1,568,136 surv=86 dead=0 trunc=0 | 99675/s | eta 0h00m38s
+[0h00m31s] 48.18% 3,070,208/6,372,557 | 2x11 k=12 (10 tiles) | cand=1,872,168 surv=86 dead=0 trunc=0 | 98860/s | eta 0h00m33s
+[0h00m36s] 56.65% 3,610,112/6,372,557 | 2x11 k=12 (10 tiles) | cand=2,133,869 surv=92 dead=0 trunc=0 | 100125/s | eta 0h00m28s
+  2x11: candidates 1486426 survivors 0 dead 0 (0h00m26s)
+[0h00m37s] 57.72% 3,678,241/6,372,557 | 2x11 k=12 (10 tiles) | cand=2,175,321 surv=93 dead=0 trunc=0 | 99925/s | eta 0h00m27s
+  3x3: candidates 322 survivors 0 dead 0 (0h00m00s)
+[0h00m37s] 57.73% 3,678,743/6,372,557 | 3x3 k=7 (2 tiles) | cand=2,175,643 surv=109 dead=0 trunc=0 | 99928/s | eta 0h00m27s
+  3x4: candidates 2852 survivors 0 dead 0 (0h00m00s)
+[0h00m37s] 57.79% 3,682,826/6,372,557 | 3x4 k=10 (2 tiles) | cand=2,178,495 surv=173 dead=0 trunc=0 | 99914/s | eta 0h00m27s
+  3x5: candidates 23926 survivors 0 dead 0 (0h00m01s)
+[0h00m37s] 58.30% 3,715,457/6,372,557 | 3x5 k=12 (3 tiles) | cand=2,202,421 surv=519 dead=0 trunc=0 | 99376/s | eta 0h00m27s
+  3x6: candidates 188825 survivors 0 dead 0 (0h00m03s)
+[0h00m40s] 62.16% 3,960,937/6,372,557 | 3x6 k=12 (6 tiles) | cand=2,391,246 surv=2,087 dead=0 trunc=0 | 99036/s | eta 0h00m24s
+[0h00m45s] 68.33% 4,354,560/6,372,557 | 3x7 k=9 (12 tiles) | cand=2,740,150 surv=4,813 dead=0 trunc=0 | 96777/s | eta 0h00m21s
+[0h00m50s] 74.07% 4,719,872/6,372,557 | 3x7 k=10 (11 tiles) | cand=3,044,857 surv=6,140 dead=0 trunc=0 | 94405/s | eta 0h00m18s
+[0h00m55s] 80.20% 5,110,784/6,372,557 | 3x7 k=11 (10 tiles) | cand=3,348,260 surv=7,115 dead=0 trunc=0 | 92928/s | eta 0h00m14s
+  3x7: candidates 1198277 survivors 0 dead 0 (0h00m19s)
+[0h00m59s] 85.64% 5,457,719/6,372,557 | 3x7 k=12 (9 tiles) | cand=3,589,523 surv=7,528 dead=0 trunc=0 | 92081/s | eta 0h00m10s
+  *** DEAD BOARD 4x4 tiles=11: ..c. / .ois / ciao / .sox  [valid=true]
+  *** DEAD BOARD 4x4 tiles=11: heh. / eeew / heh. / .w..  [valid=true]
+[0h01m05s] 85.74% 5,463,808/6,372,557 | 4x4 k=5 (11 tiles) | cand=3,595,567 surv=7,705 dead=2 trunc=0 | 84174/s | eta 0h00m11s
+  *** DEAD BOARD 4x4 tiles=10: .j.. / jeux / .uwu / .xu.  [valid=true]
+  *** DEAD BOARD 4x4 tiles=10: .fy. / faan / yae. / .n..  [valid=true]
+  *** DEAD BOARD 4x4 tiles=9: .q.. / qis. / .sox / ..xu  [valid=true]
+  ! slow 4x4 ..#./.###/###./.#.. 15194ms nodes=455 leaves=145 -> live
+[0h01m22s] 86.08% 5,485,568/6,372,557 | 4x4 k=8 (8 tiles) | cand=3,615,594 surv=7,911 dead=5 trunc=0 | 66498/s | eta 0h00m13s
+  4x4: candidates 51281 survivors 0 dead 5 (0h00m26s)
+[0h01m25s] 86.66% 5,522,421/6,372,557 | 4x4 k=12 (4 tiles) | cand=3,640,804 surv=7,975 dead=5 trunc=0 | 64691/s | eta 0h00m13s
+  ! slow 4x5 ..#../####./#####/.###. 2389ms nodes=4202 leaves=13 -> live
+[0h01m31s] 86.70% 5,525,248/6,372,557 | 4x5 k=7 (13 tiles) | cand=3,643,508 surv=8,118 dead=5 trunc=0 | 60859/s | eta 0h00m14s
+  ! slow 4x5 ..##./.####/####./.###. 2344ms nodes=5961 leaves=37 -> live
+  ! slow 4x5 .#.../####./#####/.###. 6363ms nodes=2162 leaves=53 -> live
+[0h01m42s] 86.80% 5,531,392/6,372,557 | 4x5 k=7 (13 tiles) | cand=3,649,547 surv=8,258 dead=5 trunc=0 | 54271/s | eta 0h00m15s
+  ! slow 4x5 .#.#./#####/.####/..##. 2835ms nodes=4084 leaves=65 -> live
+[0h01m50s] 86.84% 5,534,208/6,372,557 | 4x5 k=7 (13 tiles) | cand=3,652,326 surv=8,343 dead=5 trunc=0 | 50318/s | eta 0h00m17s
+  ! slow 4x5 .##../####./.####/.###. 5296ms nodes=11892 leaves=557 -> DEAD
+  *** DEAD BOARD 4x5 tiles=13: .fe.. / kaes. / .dewy / .swy.  [valid=true]
+[0h01m55s] 86.91% 5,538,304/6,372,557 | 4x5 k=7 (13 tiles) | cand=3,656,336 surv=8,434 dead=6 trunc=0 | 47966/s | eta 0h00m17s
+[0h02m03s] 87.01% 5,544,448/6,372,557 | 4x5 k=7 (13 tiles) | cand=3,662,277 surv=8,499 dead=6 trunc=0 | 45207/s | eta 0h00m18s
+  ! slow 4x5 .###./#####/####./..#.. 9443ms nodes=2170 leaves=73 -> live
+  ! slow 4x5 .###./#####/####./.#... 2548ms nodes=18702 leaves=98 -> live
+[0h02m15s] 87.01% 5,544,704/6,372,557 | 4x5 k=7 (13 tiles) | cand=3,662,522 surv=8,508 dead=6 trunc=0 | 41177/s | eta 0h00m20s
+  ! slow 4x5 ...#./.####/#####/.#.#. 3661ms nodes=1905 leaves=29 -> live
+[0h02m21s] 87.91% 5,602,304/6,372,557 | 4x5 k=8 (12 tiles) | cand=3,718,875 surv=8,801 dead=6 trunc=0 | 39660/s | eta 0h00m19s
+  ! slow 4x5 ..#../.###./#####/.###. 15875ms nodes=2438 leaves=161 -> DEAD
+  *** DEAD BOARD 4x5 tiles=12: ..c.. / .ois. / jiaos / .sox.  [valid=true]
+[0h02m38s] 87.98% 5,606,400/6,372,557 | 4x5 k=8 (12 tiles) | cand=3,722,885 surv=8,947 dead=7 trunc=0 | 35524/s | eta 0h00m22s
+  ! slow 4x5 ..#../####./.####/.###. 3905ms nodes=3315 leaves=29 -> live
+[0h02m44s] 87.99% 5,607,424/6,372,557 | 4x5 k=8 (12 tiles) | cand=3,723,894 surv=8,981 dead=7 trunc=0 | 34139/s | eta 0h00m22s
+  ! slow 4x5 ..##./.####/####./.##.. 3868ms nodes=2411 leaves=60 -> live
+  ! slow 4x5 .#.../####./.####/.###. 10037ms nodes=306 leaves=58 -> DEAD
+  *** DEAD BOARD 4x5 tiles=12: .j... / kaes. / .pews / .swy.  [valid=true]
+[0h03m00s] 88.19% 5,619,712/6,372,557 | 4x5 k=8 (12 tiles) | cand=3,735,728 surv=9,168 dead=8 trunc=0 | 31184/s | eta 0h00m24s
+  ! slow 4x5 .#.#./#####/.####/...#. 6141ms nodes=25166 leaves=56 -> live
+[0h03m09s] 88.28% 5,625,856/6,372,557 | 4x5 k=8 (12 tiles) | cand=3,741,673 surv=9,275 dead=8 trunc=0 | 29768/s | eta 0h00m25s
+  ! slow 4x5 .#.#./#####/####./.#... 2397ms nodes=19065 leaves=40 -> live
+[0h03m15s] 88.40% 5,633,536/6,372,557 | 4x5 k=8 (12 tiles) | cand=3,749,009 surv=9,377 dead=8 trunc=0 | 28906/s | eta 0h00m26s
+  ! slow 4x5 .###./#####/.###./..#.. 117278ms nodes=97039 leaves=10593 -> DEAD
+  *** DEAD BOARD 4x5 tiles=12: .sez. / aweel / .yea. / ..w..  [valid=true]
+[0h05m13s] 88.57% 5,644,032/6,372,557 | 4x5 k=8 (12 tiles) | cand=3,758,797 surv=9,442 dead=9 trunc=0 | 18018/s | eta 0h00m40s
+  ! slow 4x5 ...#./.####/####./.##.. 2025ms nodes=415 leaves=12 -> live
+  ! slow 4x5 ..#../.###./#####/..##. 8780ms nodes=4599 leaves=36 -> live
+  ! slow 4x5 ..#../.###./#####/.#.#. 13503ms nodes=4370 leaves=98 -> live
+[0h05m39s] 90.06% 5,739,264/6,372,557 | 4x5 k=9 (11 tiles) | cand=3,849,899 surv=9,901 dead=9 trunc=0 | 16914/s | eta 0h00m37s
+  ! slow 4x5 ..#../####./.####/..##. 5985ms nodes=1193 leaves=28 -> live
+[0h05m45s] 90.09% 5,741,056/6,372,557 | 4x5 k=9 (11 tiles) | cand=3,851,636 surv=9,930 dead=9 trunc=0 | 16618/s | eta 0h00m38s
+  ! slow 4x5 ..##./#####/.###./..#.. 3194ms nodes=9680 leaves=157 -> live
+[0h05m51s] 90.25% 5,751,296/6,372,557 | 4x5 k=9 (11 tiles) | cand=3,861,198 surv=10,006 dead=9 trunc=0 | 16386/s | eta 0h00m38s
+  ! slow 4x5 .#.../####./.####/..##. 8960ms nodes=558 leaves=44 -> live
+[0h06m00s] 90.40% 5,760,512/6,372,557 | 4x5 k=9 (11 tiles) | cand=3,869,741 surv=10,132 dead=9 trunc=0 | 15988/s | eta 0h00m38s
+  ! slow 4x5 .#.#./#####/.###./..#.. 35601ms nodes=15679 leaves=1452 -> live
+[0h06m38s] 90.56% 5,770,752/6,372,557 | 4x5 k=9 (11 tiles) | cand=3,879,301 surv=10,241 dead=9 trunc=0 | 14511/s | eta 0h00m41s
+[0h06m43s] 92.83% 5,915,392/6,372,557 | 4x5 k=10 (10 tiles) | cand=4,011,996 surv=10,746 dead=9 trunc=0 | 14684/s | eta 0h00m31s
+[0h06m48s] 95.54% 6,088,448/6,372,557 | 4x5 k=11 (9 tiles) | cand=4,162,342 surv=11,157 dead=9 trunc=0 | 14928/s | eta 0h00m19s
+  4x5: candidates 743272 survivors 0 dead 4 (0h05m27s)
+[0h06m52s] 100.00% 6,372,557/6,372,557 | 4x5 k=12 (8 tiles) | cand=4,384,076 surv=11,669 dead=9 trunc=0 | 15458/s | eta 0h00m00s
+[0h06m52s] 100.00% 6,372,557/6,372,557 | 4x5 k=12 (8 tiles) | cand=4,384,076 surv=11,669 dead=9 trunc=0 | 15458/s | eta 0h00m00s
+
+=== v4 sweep: tiles<=13, bbox area<=22, holes<=12 ===
+  2x2: candidates 7 survivors 0 dead 0 (0h00m00s)
+  2x3: candidates 32 survivors 0 dead 0 (0h00m00s)
+  2x4: candidates 136 survivors 0 dead 0 (0h00m00s)
+  2x5: candidates 560 survivors 0 dead 0 (0h00m00s)
+  2x6: candidates 2272 survivors 0 dead 0 (0h00m00s)
+  2x7: candidates 9151 survivors 0 dead 0 (0h00m00s)
+  2x8: candidates 36559 survivors 0 dead 0 (0h00m01s)
+  2x9: candidates 141234 survivors 0 dead 0 (0h00m02s)
+  2x10: candidates 498944 survivors 0 dead 0 (0h00m08s)
+  2x11: candidates 1486426 survivors 0 dead 0 (0h00m26s)
+  3x3: candidates 322 survivors 0 dead 0 (0h00m00s)
+  3x4: candidates 2852 survivors 0 dead 0 (0h00m00s)
+  3x5: candidates 23926 survivors 0 dead 0 (0h00m01s)
+  3x6: candidates 188825 survivors 0 dead 0 (0h00m03s)
+  3x7: candidates 1198277 survivors 0 dead 0 (0h00m19s)
+  4x4: candidates 51281 survivors 0 dead 5 (0h00m26s)
+  4x5: candidates 743272 survivors 0 dead 4 (0h05m27s)
+
+hole-sets generated: 6,372,557 / 6,372,557 (100.00%)
+candidate shapes (tight bbox): 4384076
+ranked survivors: 11669   inconclusive: 0   max DFS nodes: 97039   leaves: 16171
+DEAD BOARDS FOUND: 9
+   4x4 tiles=11: ..c. / .ois / ciao / .sox  [valid=true]
+   4x4 tiles=11: heh. / eeew / heh. / .w..  [valid=true]
+   4x4 tiles=10: .j.. / jeux / .uwu / .xu.  [valid=true]
+   4x4 tiles=10: .fy. / faan / yae. / .n..  [valid=true]
+   4x4 tiles=9: .q.. / qis. / .sox / ..xu  [valid=true]
+   4x5 tiles=13: .fe.. / kaes. / .dewy / .swy.  [valid=true]
+   4x5 tiles=12: ..c.. / .ois. / jiaos / .sox.  [valid=true]
+   4x5 tiles=12: .j... / kaes. / .pews / .swy.  [valid=true]
+   4x5 tiles=12: .sez. / aweel / .yea. / ..w..  [valid=true]
+time: 0h06m52s  (complete)

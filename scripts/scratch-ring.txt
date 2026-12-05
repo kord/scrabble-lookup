@@ -1,0 +1,60 @@
+3-letter dead-ends: aue, eww, owo, pst, qis, swy, twp, uwu, vly, yae
+3x3 rings formable from four 3-letter dead-ends: 9
+  extendable (NOT dead ends): 9
+  no immediate continuation (candidate dead ends): 0
+
+Examples of rings + a legal continuation:
+
+  top=aue left=aue right=eww bottom=eww
+    grid:  a u e
+           u . w
+           e w w
+    continuation: above top-mid (using letter u)
+
+  top=owo left=owo right=owo bottom=owo
+    grid:  o w o
+           w . w
+           o w o
+    continuation: center -> waw & waw
+
+  top=pst left=pst right=twp bottom=twp
+    grid:  p s t
+           s . w
+           t w p
+    continuation: center -> saw & saw
+
+  top=qis left=qis right=swy bottom=swy
+    grid:  q i s
+           i . w
+           s w y
+    continuation: above top-mid (using letter i)
+
+  top=swy left=swy right=yae bottom=yae
+    grid:  s w y
+           w . a
+           y a e
+    continuation: center -> wha & wha
+
+  top=twp left=twp right=pst bottom=pst
+    grid:  t w p
+           w . s
+           p s t
+    continuation: center -> was & was
+
+  top=uwu left=uwu right=uwu bottom=uwu
+    grid:  u w u
+           w . w
+           u w u
+    continuation: center -> waw & waw
+
+  top=vly left=vly right=yae bottom=yae
+    grid:  v l y
+           l . a
+           y a e
+    continuation: center -> lea & lea
+
+  top=yae left=yae right=eww bottom=eww
+    grid:  y a e
+           a . w
+           e w w
+    continuation: above top-mid (using letter a)

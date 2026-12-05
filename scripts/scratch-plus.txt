@@ -1,0 +1,29 @@
+3-letter dead-end words: aue, eww, owo, pst, qis, swy, twp, uwu, vly, yae
+
+Total plus shapes (H,V both dead-ends, shared center): 30
+Extendable via a single corner tile (NOT a dead end): 30
+No single-tile corner continuation (candidate dead ends): 0
+
+Every plus has at least one legal corner continuation -> NO dead-end plus shapes.
+
+Examples (H / V -> one legal corner tile):
+  H=aue V=aue  -> top-left tile 'a' forming aa & aa
+  H=eww V=eww  -> top-left tile 'a' forming ae & ae
+  H=eww V=owo  -> top-left tile 'b' forming bo & be
+  H=eww V=swy  -> top-left tile 'a' forming as & ae
+  H=eww V=twp  -> top-left tile 'a' forming at & ae
+  H=eww V=uwu  -> top-left tile 'm' forming mu & me
+  H=owo V=eww  -> top-left tile 'b' forming be & bo
+  H=owo V=owo  -> top-left tile 'b' forming bo & bo
+  H=owo V=swy  -> top-left tile 'i' forming is & io
+  H=owo V=twp  -> top-left tile 'i' forming it & io
+  H=owo V=uwu  -> top-left tile 'g' forming gu & go
+  H=pst V=pst  -> top-left tile 'o' forming op & op
+  H=qis V=qis  -> top-right tile 'i' forming qi & is
+  H=swy V=eww  -> top-left tile 'a' forming ae & as
+  H=swy V=owo  -> top-left tile 'i' forming io & is
+  H=swy V=swy  -> top-left tile 'a' forming as & as
+  H=swy V=twp  -> top-left tile 'a' forming at & as
+  H=swy V=uwu  -> top-left tile 'o' forming ou & os
+  H=twp V=eww  -> top-left tile 'a' forming ae & at
+  H=twp V=owo  -> top-left tile 'i' forming io & it

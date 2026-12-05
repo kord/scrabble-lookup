@@ -1,0 +1,36 @@
+Dictionary: CSW24 (280,887 words)
+3-letter words: 1,351
+No valid prefix AND no valid suffix (can't be hooked either end): 10
+==========================================================================================
+
+AUE  — 8 containing words:
+    bauera, baueras, hausfrauen, plateaued, sauerbraten, sauerbratens, sauerkraut, sauerkrauts
+
+EWW  — 5 containing words:
+    newwaver, newwavers, screwworm, screwworms, skewwhiff
+
+OWO  — 24 containing words:
+    autoworker, autoworkers, blowoff, blowoffs, blowout, blowouts, coworker, coworkers, coworking, coworkings, doowop, doowops, microworld, microworlds, nanoworld, nanoworlds, rowover, rowovers, showoff, showoffs, stuccowork, stuccoworks, throwover, throwovers
+
+PST  — 166 containing words:
+    campstool, campstools, capstan, capstans, capstone, capstones, chapstick, chapsticks, chopstick, chopsticks, dempster, dempsters, dipstick, dipsticks, dripstone, dripstones, dropstone, dropstones, dumpster, dumpsters, hampster, hampsters, heapstead, heapsteads, hepster, hepsters, hipster, hipsterdom, hipsterdoms, hipsterism, hipsterisms, hipsters, hoopster, hoopsters, lampstand, lampstands, lapstone, lapstones, lapstrake, lapstrakes, lapstreak, lapstreaks, lipstick, lipsticked, lipsticking, lipsticks, lopstick, lopsticks, mapstick, mapsticks, mopstick, mopsticks, popster, popsters, popstrel, popstrels, pulpstone, pulpstones, quipster, quipsters, ripstop, ripstops, sempster, sempstering, sempsterings, sempsters, sempstress, sempstresses, sempstressing, sempstressings, slapstick, slapsticks, slipstream, slipstreamed, slipstreaming, slipstreams, soapstone, soapstones, soopstake, stepstool, stepstools, sweepstake, sweepstakes, swoopstake, tapster, tapsters, tapstress, tapstresses, tapstries, tapstry, tipstaff, tipstaffs, tipstaves, tipster, tipsters, tipstock, tipstocks, topstitch, topstitched, topstitches, topstitching, topstone, topstones, upstage, upstaged, upstager, upstagers, upstages, upstaging, upstair, upstairs, upstand, upstanding, upstandingness, upstands, upstare, upstared, upstares, upstaring, upstart, upstarted, upstarting, upstarts, upstate, upstater, upstaters, upstates, upstay, upstayed, upstaying, upstays, upstep, upstepped, upstepping, upsteppings, upsteps, upstir, upstirred, upstirring, upstirs, upstood, upstream, upstreamed, upstreaming, upstreams, upstretched, upstroke, upstrokes, whipstaff, whipstaffs, whipstall, whipstalled, whipstalling, whipstalls, whipster, whipsters, whipstitch, whipstitched, whipstitches, whipstitching, whipstock, whipstocks, yapster, yapsters, yupster, yupsters
+
+QIS  — 0 containing words:
+    (appears only on its own)
+
+SWY  — 0 containing words:
+    (appears only on its own)
+
+TWP  — 0 containing words:
+    (appears only on its own)
+
+UWU  — 0 containing words:
+    (appears only on its own)
+
+VLY  — 0 containing words:
+    (appears only on its own)
+
+YAE  — 6 containing words:
+    hyaena, hyaenas, hyaenic, pyaemia, pyaemias, pyaemic
+
+Total containing-word hits: 209
