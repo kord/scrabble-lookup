@@ -241,6 +241,8 @@ function buildShape(cellList) {
 }
 
 const BUDGET = Number(process.env.BUDGET ?? 3_000_000);
+const COLLECT = !!process.env.ALL;          // ALL=1: keep every dead assignment, not just the first
+const MAX_FOUND = Number(process.env.MAX_FOUND ?? 200);
 function solveShape(cellList, budget = BUDGET) {
     const sh = buildShape(cellList);
     if (sh.impossible) return { status: 'impossible' };
@@ -258,6 +260,7 @@ function solveShape(cellList, budget = BUDGET) {
         }
     });
     let nodes = 0, truncated = false, dead = null, leaves = 0;
+    const found = [];
 
     const text = (c) => c.kind === 'none' ? '' : c.kind === 'word' ? assign[c.local] : letters.get(c.cell);
     const admits = (f) => {
@@ -276,11 +279,11 @@ function solveShape(cellList, budget = BUDGET) {
         if (cells.size !== cellList.length) return;
         if (!boardValid(cells)) return;
         leaves++;
-        if (!existsMove(cells)) dead = cells;
+        if (!existsMove(cells)) { dead = cells; if (COLLECT) found.push(cells); }
     };
 
     const dfs = () => {
-        if (dead || truncated) return;
+        if ((dead && !COLLECT) || truncated) return;
         if (++nodes > budget) { truncated = true; return; }
         let best = -1, bestLen = Infinity;
         for (let i = 0; i < N; i++) if (assign[i] === null && domains[i].length < bestLen) { best = i; bestLen = domains[i].length; }
@@ -318,11 +321,11 @@ function solveShape(cellList, budget = BUDGET) {
             if (touched) for (let s = touched.length - 1; s >= 0; s--) domains[touched[s][0]] = touched[s][1];
             assign[best] = null;
             for (const k of added) letters.delete(k);
-            if (dead || truncated) return;
+            if ((dead && !COLLECT) || truncated || found.length >= MAX_FOUND) return;
         }
     };
     dfs();
-    return { status: dead ? 'DEAD' : truncated ? 'truncated' : 'live', nodes, leaves, board: dead };
+    return { status: dead ? 'DEAD' : truncated ? 'truncated' : 'live', nodes, leaves, board: dead, found, exhausted: !truncated };
 }
 
 // ------------------------------------------------------------------ sweep
@@ -332,6 +335,35 @@ const MAX_HOLES = Number(process.argv[4] ?? 12);
 const DEADLINE_S = Number(process.argv[5] ?? 7200);
 const ONLY = process.argv[6] && process.argv[6] !== '-' ? process.argv[6] : null;
 const ONLY_K = process.argv[7] && process.argv[7] !== '-' ? Number(process.argv[7]) : null;
+
+// shape mode: pass a grid of '#'/'.' to test one specific shape, e.g.
+//   node scratch-min-stalemate4.mjs "..#../.###./#####/.###./..#.."
+const SHAPE_ARG = process.argv[2] && process.argv[2].includes('/') ? process.argv[2] : null;
+if (SHAPE_ARG) {
+    const rows = SHAPE_ARG.split('/');
+    const cellList = [];
+    rows.forEach((row, r) => [...row].forEach((ch, c) => { if (ch === '#') cellList.push([r, c]); }));
+    const maxR = Math.max(...cellList.map(x => x[0])), maxC = Math.max(...cellList.map(x => x[1]));
+    console.log(`shape ${rows.length}x${Math.max(...rows.map(x => x.length))}: ${cellList.length} tiles`);
+    const res = solveShape(cellList);
+    if (res.status === 'impossible') console.log('impossible: some edge run has no legal word');
+    else if (res.status === 'truncated') console.log(`INCONCLUSIVE after ${res.nodes} nodes`);
+    else if (res.status === 'DEAD') {
+        console.log('DEAD assignment found:');
+        const show = COLLECT ? res.found : [res.board];
+        for (const b of show.slice(0, MAX_FOUND)) {
+            for (let r = 0; r <= maxR; r++) {
+                let line = '';
+                for (let c = 0; c <= maxC; c++) line += b.get(`${r},${c}`) ?? '.';
+                console.log('  ' + line);
+            }
+            console.log('');
+        }
+        if (COLLECT) console.log(`dead assignments: ${res.found.length}` +
+            `${res.exhausted ? ' (complete search)' : ' (capped/budget)'}   nodes ${res.nodes}   complete boards ${res.leaves}`);
+    } else console.log(`live: no dead assignment exists (${res.nodes} nodes, ${res.leaves} complete boards)`);
+    process.exit(0);
+}
 const C = (n, k) => { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); };
 function* combos(arr, k) {
     if (k === 0) { yield []; return; }

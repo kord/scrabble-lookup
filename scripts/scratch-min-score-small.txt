@@ -3,28 +3,32 @@ minimum construction score with OPTIMAL blank usage (up to 2 blanks)
 .q.. qis. .sox ..xu
    min score 43   blanks: q@0,1 x@2,3   9 premium layouts, 5 blank sets
    premiums touched: iDL oDW uDL
-.j.. jeux .uwu .xu.   ->  NOT BUILDABLE
+   final game total -23 = plays 43 - rack 66
 .fy. faan yae. .n..
    min score 32   blanks: f@0,1 f@1,0   10 premium layouts, 56 blank sets
    premiums touched: fDW fDL aDL
-..c. .ois ciao .sox   ->  NOT BUILDABLE
+   final game total -44 = plays 32 - rack 76
 heh. eeew heh. .w..
    min score 40   blanks: h@0,0 h@2,2   11 premium layouts, 7 blank sets
    premiums touched: hDW eDL hTL
-..c.. .ois. jiaos .sox.   ->  NOT BUILDABLE
-.j... kaes. .pews .swy.
-   min score 48   blanks: j@0,1 y@3,3   12 premium layouts, 79 blank sets
-   premiums touched: aDW eDL yTL
+   final game total -34 = plays 40 - rack 74
 .sez. aweel .yea. ..w..
    min score 32   blanks: z@0,3 w@1,1   12 premium layouts, 79 blank sets
    premiums touched: eDW wDL eDL
+   final game total -44 = plays 32 - rack 76
+.j... kaes. .pews .swy.
+   min score 48   blanks: j@0,1 y@3,3   12 premium layouts, 79 blank sets
+   premiums touched: aDW eDL yTL
+   final game total -26 = plays 48 - rack 74
 .fe.. kaes. .dewy .swy.
    min score 52   blanks: f@0,1 w@2,3   13 premium layouts, 92 blank sets
    premiums touched: fDW kDL eDL wTL
+   final game total -21 = plays 52 - rack 73
 twp. whoa posy .ays
    min score 63   blanks: p@0,2 h@1,1   14 premium layouts, 106 blank sets
    premiums touched: pDL aDW sDL aTL
+   final game total -11 = plays 63 - rack 74
 .twp taos wofs psst
    min score 49   blanks: w@0,2 w@2,0   15 premium layouts, 121 blank sets
    premiums touched: wDW aDL sDL wTL
-kefs euoi folx six.   ->  NOT BUILDABLE
+   final game total -28 = plays 49 - rack 77

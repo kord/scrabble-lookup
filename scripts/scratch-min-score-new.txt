@@ -1,0 +1,6 @@
+minimum construction score with OPTIMAL blank usage (up to 2 blanks)
+
+.q.. qat. .tix ..xu
+   min score 44   blanks: q@0,1 x@2,3   9 premium layouts, 5 blank sets
+   premiums touched: aDL iDW uDL
+   final game total -22 = plays 44 - rack 66

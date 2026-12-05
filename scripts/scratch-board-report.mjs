@@ -16,6 +16,12 @@ if (existsSync(DIFFS)) {
         for (const w of readList(join(DIFFS, f))) removing ? wordSet.delete(w) : wordSet.add(w);
     }
 }
+// Optional: drop specific words, to approximate older lexicons.
+if (process.env.DROP) for (const w of process.env.DROP.split(',')) wordSet.delete(w.trim().toLowerCase());
+// Optional: drop 2-letter words, to approximate older/word-game lexicons that
+// did not admit them. Acute corners are exactly what 2-letter hooks exploit.
+if (process.env.NO2) for (const w of [...wordSet]) if (w.length === 2) wordSet.delete(w);
+
 const byLen = new Map();
 for (const w of wordSet) {
     if (!byLen.has(w.length)) byLen.set(w.length, []);
@@ -44,7 +50,7 @@ function wordsMatching(L, fixed) {
 }
 
 function report(spec) {
-    const rows = spec.split('/');
+    const rows = spec.split('/').map(row => row.toLowerCase());
     const H = rows.length, W = Math.max(...rows.map(r => r.length));
     const cells = [];
     for (let r = 0; r < H; r++) for (let c = 0; c < W; c++) {

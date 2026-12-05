@@ -271,9 +271,28 @@ const fromRows = (rows) => {
 const specs = process.argv.slice(2);
 const boards = [];
 if (specs.length) {
-    for (const s of specs) boards.push({ label: s.replace(/\//g, ' '), cells: fromRows(s.split('/')) });
+    for (const s of specs) boards.push({ label: s.replace(/\//g, ' '), cells: fromRows(s.split('/').map(row => row.toLowerCase())) });
 } else {
     for (const rows of enumerateDead4x4()) boards.push({ label: rows.join(' / '), cells: fromRows(rows) });
+}
+
+// End-of-game adjustment. The game ends because no play is possible, so each
+// player simply loses the value of their own unplayed tiles; the bag is nowhere
+// near empty, so nobody can go out and collect the opponent's rack. Both racks
+// hold 7 tiles, so up to 14 tiles can be deducted - and a conspiring pair would
+// hold the most valuable tiles the board did not consume.
+const RACK_TILES = 14;
+function rackDeduction(cells, blanks) {
+    const blanked = {};
+    for (const k of blanks) blanked[cells[k].ch] = (blanked[cells[k].ch] || 0) + 1;
+    const pool = [];
+    for (const ch of Object.keys(DIST)) {
+        const onBoard = cells.filter(x => x.ch === ch).length;
+        const consumed = onBoard - (blanked[ch] || 0);   // a blanked letter is never drawn
+        for (let i = 0; i < DIST[ch] - consumed; i++) pool.push(VAL[ch]);
+    }
+    pool.sort((a, b) => b - a);
+    return pool.slice(0, RACK_TILES).reduce((s, v) => s + v, 0);
 }
 
 const out = [];
@@ -289,12 +308,24 @@ for (const b of boards) {
     const prems = premiumAssignments(model);
     const sets = blankSets(model);
     let best = null;
+    const bestBySet = [];
     for (const blanks of sets) {
+        let setBest = null;
         for (const prem of prems) {
             const s = minScore(model, prem, blanks);
             if (s === null) continue;
-            if (!best || s < best.score) best = { score: s, blanks: blanks.slice(), prem };
+            if (!setBest || s < setBest.score) setBest = { score: s, blanks: blanks.slice(), prem };
         }
+        if (!setBest) continue;
+        bestBySet.push(setBest);
+        if (!best || setBest.score < best.score) best = setBest;
+    }
+    // final game total: cheapest plays minus the biggest rack we can engineer
+    let finalBest = null;
+    for (const cand of bestBySet) {
+        const ded = rackDeduction(b.cells, cand.blanks);
+        const total = cand.score - ded;
+        if (!finalBest || total < finalBest.total) finalBest = { total, ded, score: cand.score, blanks: cand.blanks };
     }
     const blankTxt = best.blanks.length
         ? best.blanks.map(k => `${b.cells[k].ch}@${b.cells[k].r},${b.cells[k].c}`).join(' ')
@@ -303,7 +334,8 @@ for (const b of boards) {
     out.push(`${b.label}`);
     out.push(`   min score ${best.score}   blanks: ${blankTxt}   ${prems.length} premium layouts, ${sets.length} blank sets`);
     out.push(`   premiums touched: ${clsTxt}`);
-    console.log(`[${b.label}] min=${best.score} blanks=[${blankTxt}] (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
+    out.push(`   final game total ${finalBest.total} = plays ${finalBest.score} - rack ${finalBest.ded}`);
+    console.log(`[${b.label}] min=${best.score} final=${finalBest.total} (rack ${finalBest.ded}) blanks=[${blankTxt}] (${((Date.now() - t0) / 1000).toFixed(1)}s)`);
 }
 const text = out.join('\n');
 writeFileSync(join(__dirname, process.env.OUT ?? 'scratch-min-score.txt'), text + '\n', 'utf-8');

@@ -36,7 +36,7 @@ const squareName = (r, c) => `${String.fromCharCode(65 + r)}${c + 1}`;
 const popcount = (x) => { let n = 0; while (x) { x &= x - 1; n++; } return n; };
 
 const spec = process.argv[2] ?? '.fy./faan/yae./.n..';
-const rows = spec.split('/');
+const rows = spec.split('/').map(row => row.toLowerCase());
 const cells = [];
 for (let r = 0; r < rows.length; r++) for (let c = 0; c < rows[r].length; c++) {
     if (rows[r][c] && rows[r][c] !== '.') cells.push({ r, c, ch: rows[r][c] });
@@ -253,4 +253,16 @@ best.chain.forEach((play, i) => {
 });
 L.push('');
 L.push(`TOTAL ${best.score}`);
+
+// Frank's rule: nobody may refuse an allowable play or trade, so the game must
+// still have been live after every play except the last.
+let endedEarly = 0, walked = 0;
+best.chain.forEach((play, i) => {
+  walked |= play.added;
+  if (i < best.chain.length - 1 && (trans.get(walked) || []).length === 0) endedEarly = i + 1;
+});
+L.push('');
+L.push(`position dead before the last play: ${endedEarly ? `YES, after play ${endedEarly}` : 'no'}`);
+L.push(`Frank-style total, both racks traded down to seven 1-point tiles:`);
+L.push(`  ${best.score} plays - 7 - 7 = ${best.score - 14}`);
 console.log(L.join('\n'));

@@ -123,27 +123,39 @@ Non-solid shapes add two more constraints:
 
 Exhaustive sweep: **every** shape with ≤13 tiles whose bounding box has area ≤22
 and ≤12 holes — 6,372,557 hole-sets → 4,384,076 tight-bbox shapes → 11,669 that
-survive the edge rules → 9 dead boards, with **0 inconclusive** results
-(`scripts/scratch-min-stalemate4.mjs`, 6m52s).
+survive the edge rules → 9 shapes that admit a dead board, with **0 inconclusive**
+results. The solver stops at the first witness it finds, so 9 is a count of
+*shapes*, not boards: re-running those shapes with `ALL=1` enumerates every
+assignment and finds **24 distinct dead boards** among them.
+(`scripts/scratch-min-stalemate4.mjs`, 6m52s.)
 
-| tiles | box | board | buildable | min score | blanks spent |
-|---|---|---|---|---|---|
-| **9** | 4×4 | `.q.. / qis. / .sox / ..xu` | yes | 43 | `q`, `x` (forced) |
-| 10 | 4×4 | `.fy. / faan / yae. / .n..` | yes | **32** | `f`, `f` |
-| 10 | 4×4 | `.j.. / jeux / .uwu / .xu.` | **no** | — | |
-| 11 | 4×4 | `heh. / eeew / heh. / .w..` | yes | 40 | `h`, `h` (forced) |
-| 11 | 4×4 | `..c. / .ois / ciao / .sox` | **no** | — | |
-| 12 | 4×5 | `.sez. / aweel / .yea. / ..w..` | yes | **32** | `z`, `w` |
-| 12 | 4×5 | `.j... / kaes. / .pews / .swy.` | yes | 48 | `j`, `y` |
-| 12 | 4×5 | `..c.. / .ois. / jiaos / .sox.` | **no** | — | |
-| 13 | 4×5 | `.fe.. / kaes. / .dewy / .swy.` | yes | 52 | `f`, `w` |
-| 14 | 4×4 | `twp. / whoa / posy / .ays` | yes | 63 | `p`, `h` |
-| 15 | 4×4 | `.twp / taos / wofs / psst` | yes | 49 | `w`, `w` |
-| 15 | 4×4 | `kefs / euoi / folx / six.` | **no** | — | |
+| tiles | box | board (rows) | transpose (columns) | buildable | min score | blanks spent |
+|---|---|---|---|---|---|---|
+| **9** | 4×4 | `.q.. / qis. / .sox / ..xu` | *same* | yes | 43 | `q`, `x` (forced) |
+| 10 | 4×4 | `.fy. / faan / yae. / .n..` | *same* | yes | **32** | `f`, `f` |
+| 10 | 4×4 | `.j.. / jeux / .uwu / .xu.` | *same* | **no** | — | |
+| 11 | 4×4 | `heh. / eeew / heh. / .w..` | *same* | yes | 40 | `h`, `h` (forced) |
+| 11 | 4×4 | `..c. / .ois / ciao / .sox` | *same* | **no** | — | |
+| 12 | 4×5 | `.sez. / aweel / .yea. / ..w..` | `.a.. / swy. / eeew / zea. / .l..` | yes | **32** | `z`, `w` |
+| 12 | 4×5 | `.j... / kaes. / .pews / .swy.` | `.k.. / japs / .eew / .swy / ..s.` | yes | 48 | `j`, `y` |
+| 12 | 4×5 | `..c.. / .ois. / jiaos / .sox.` | `..j. / .ois / ciao / .sox / ..s.` | **no** | — | |
+| 13 | 4×5 | `.fe.. / kaes. / .dewy / .swy.` | `.k.. / fads / eeew / .swy / ..y.` | yes | 52 | `f`, `w` |
+| 14 | 4×4 | `twp. / whoa / posy / .ays` | *same* | yes | 63 | `p`, `h` |
+| 15 | 4×4 | `.twp / taos / wofs / psst` | *same* | yes | 49 | `w`, `w` |
+| 15 | 4×4 | `kefs / euoi / folx / six.` | *same* | **no** | — | |
 
 (The 14- and 15-tile boards come from the earlier ≤4-hole sweep; the sizes in
 between are what closed the gap. "Buildable" means a legal sequence of plays
 exists where **every intermediate board** is also a valid position.)
+
+#### Reading the boards
+
+`.` is a missing tile, and each board is listed row by row, so the *transpose*
+column is the same grid read downwards — every final word appears horizontally in
+one of the two columns. Most boards are their own transpose, i.e. a **word
+square**, and are marked *same*: 27 of the 29 solid 4×4s and all eight small
+square boards. The only solid 4×4s that are not are a transposed *pair*,
+`tefs / euoi / lolz / dixy` ↔ `teld / euoi / folx / sizy`, both at 54 points.
 
 #### Blanks are spent for the score, not just for the shortage
 
@@ -163,6 +175,15 @@ drops from 95 to 54, `qats / asea / teld / sads` from 68 to 40, and the 4×4
 `anew / navy / evoe / wyes` from 85 to 63. It also changes *which* blank cells are
 wanted — usually the two highest-scoring tiles, not the scarce ones.
 
+There is a genuine tension here. A blank does two different jobs: it can satisfy
+the **inventory** (a second `q` or `x` that the bag cannot supply) or it can act
+as a **score lever** (a 0-value stand-in for an expensive tile). Boards that need
+blanks structurally get none of the saving — the smallest stalemate spends both
+on its missing `q` and `x` and still costs 43, while the cheapest board
+(`.fy. / faan / yae. / .n..`) needs no blanks at all and spends both on `f`s to
+reach 32. That is the whole reason "smallest" and "cheapest" are different
+questions rather than the same one.
+
 **The smallest known stalemate is 9 tiles**, and it is constructable:
 
 ```
@@ -176,6 +197,12 @@ All three words — `qis`, `sox`, `xu` — run in both directions, and `xu` is t
 only 2-letter word with no extension at either end. Two `q` and two `x` are
 needed, so both blanks are *forced* here (that is why it scores 43 despite being
 the smallest). Build order: `qis` → `sox` → `xu` → the isolated `q`, four plays.
+
+That ladder shape is the only one at 9 tiles, and it admits exactly **two** dead
+boards: this one and `.q.. / qat. / .tix / ..xu` (44 points), which swaps
+`qis`/`sox` for `qat`/`tix` while keeping the same `xu` tail and the same two
+forced blanks. Nothing in the geometry hinges on which pair you pick — both are
+dead for the same reason, and `xu` at the end carries the stalemate.
 
 The **cheapest** stalemates found are the 10-tile `.fy. / faan / yae. / .n..` and
 the 12-tile `.sez. / aweel / .yea. / ..w..`, both at **32 points**. Here is the
@@ -257,6 +284,10 @@ fail in two different ways:
 | `yuch / uvae / cazh / hehs` | 104 | `h`, `h` |
 | **`awfy / whoa / foxy / yays`** | **111** | `y`, `y` |
 
+Every board in that table is its own transpose except for the pair
+`tefs / euoi / lolz / dixy` ↔ `teld / euoi / folx / sizy`, so reading each one
+down as well as across gives the complete word set.
+
 The `awfy / whoa / foxy / yays` board that first looked like *the* answer is the
 **most expensive** of the 24. Its four `y` force both blanks just to stay inside
 the bag, leaving nothing to spend on an expensive tile — the cheapest 4×4 is
@@ -272,10 +303,83 @@ distinct configurations. Standard premiums apply: a square counts only for the
 tile placed on it that turn, and the first play must cover the centre (a
 double-word).
 
-**Caveat:** "min score" means *the cheapest way to construct that exact position*.
-In a real game the total also depends on what the opponent scores and on which
-tiles are drawn; the figure is a lower bound on the builder's contribution, not a
-game total.
+**Caveat:** it is fair to describe "min score" as *the smallest total two
+colluding players can produce* in a game that ends in that stalemate. The figure
+we minimise is a sum over plays, and that sum doesn't depend on how the plays are
+split between the two racks — a player may pass at any time, so one side can score
+nothing at all and the sum is still the whole of the scoring. Two qualifiers: it
+counts only points won **by plays**, excluding the end-of-game rack adjustment
+(see below); and it assumes the tiles are actually dealt in the right order,
+which is guaranteed to be possible but not guaranteed to happen.
+
+#### What the final game score would be
+
+A game ends here because no play is possible, so no one can go out and collect
+the opponent's rack — each player simply loses the value of their own unplayed
+tiles. Both racks hold seven tiles, so up to fourteen tiles can be deducted, and
+a colluding pair would hold the most valuable tiles the board did not consume
+(legal, since trading is always allowed, but laborious — it takes a lot of turns
+to manufacture both hands). That turns the play totals into:
+
+| board | plays | max rack | final (max rack) | final (−7 each) |
+|---|---|---|---|---|
+| `.fy. / faan / yae. / .n..` | 32 | 76 | **−44** | **18** |
+| `.sez. / aweel / .yea. / ..w..` | 32 | 76 | **−44** | **18** |
+| `heh. / eeew / heh. / .w..` | 40 | 74 | −34 | 26 |
+| `.q.. / qis. / .sox / ..xu` | 43 | 66 | −23 | 29 |
+| `.j... / kaes. / .pews / .swy.` | 48 | 74 | −26 | 34 |
+| `.twp / taos / wofs / psst` | 49 | 77 | −28 | 35 |
+| `.fe.. / kaes. / .dewy / .swy.` | 52 | 73 | −21 | 38 |
+| `twp. / whoa / posy / .ays` | 63 | 74 | −11 | 49 |
+
+So the lowest final score found is **−44** if the pair may farm the deduction, or
+**18** if both players instead trade down to seven 1-point tiles each — the tactic
+Frank used — which caps the deduction at 7 per player.
+
+The two columns rank the boards differently, and for a clear reason. A flat −7 each
+is a constant, so that column is just the play scores shifted down by 14, and it
+reproduces the play-score order exactly. Once the rack can be farmed, the ranking
+depends on *what the board eats*: `.twp / taos / wofs / psst` is a cheap board but
+an expensive build (49 plays), yet it climbs from sixth to fourth because it
+consumes `W`×2, `S`×4 and `P`×2 and so leaves the fattest rack of the set (77).
+`.q.. / qis. / .sox / ..xu` moves the other way, fourth to sixth, for the opposite
+reason — its forced `q`/`x` blanks mean the real `Q` and `X` end up on the board
+instead of in a hand, so its rack is the leanest (66). `heh. / eeew / heh. / .w..`
+holds third place either way.
+
+[Alan Frank's *Low-Scoring Scrabble Games*][frank] (*Word Ways*, p. 184) asks the
+same question and reaches 21 — 28 points of plays, less a rack of seven 1-point
+tiles. Applying a flat −7 to *both* racks here gives 18, but that is not quite the
+same arithmetic: his figure deducts one rack, this column deducts two. Deducting a
+single rack, as his seems to, would give 25 for our cheapest board. So the honest
+reading is that the two land in the same region rather than one beating the other —
+and his extra rule, that neither player may refuse an allowable play or trade, is
+not modelled in this column at all and would rule out the pure-pass build entirely.
+His no-trade case, where both players are dealt unplayable racks and pass three
+times each, lands at −28 to −49 — the same range as the max-rack column, which is
+exactly the loophole his main question closes.
+
+[frank]: https://digitalcommons.butler.edu/cgi/viewcontent.cgi?article=2610&context=wordways
+
+His build is *cheaper than any board here*: 28 points of plays against 32 for the
+cheapest board in this table. That is not a like-for-like loss, because his board
+is probably not in the search space at all — `tutus`, `wud`, `duo` and `ut` are
+all valid CSW24 words, but a word spanning five columns plus short perpendicular
+runs needs a bounding box wider than the 22 cells this sweep enumerated (see
+*Smallest stalemated boards* above), so a Frank-style board is likely in-lexicon
+but out of bounds rather than absent. Widening the box is the way to settle it.
+
+The two searches are optimising different things, and the lexicon pushes them
+apart. Minimising *tiles* drives a board onto the **hard-dead** words — those with
+no extension at either end, at any length up to seven letters — and CSW24 has only
+ten 3-letter ones (`aue pst qis swy twp vly yae eww owo uwu`), all rare-letter
+junk. So every minimal board comes out expensive. A cheap-letter stalemate has to
+be dead by the **perpendicular** mechanism instead: ordinary words whose open ends
+are blocked by the geometry around them. None of Frank's short words (`ut`, `tut`,
+`wud`, `duo`, `us`) is hard-dead, which is exactly why his board scores 28 using
+`t/u/s/w/d/o` while the smallest boards here need a `q`, `x`, `z` or `j`
+somewhere. Boards built that way are sparser and wider — which is what a
+tile-count bound, by construction, excludes.
 
 ### Reproducing
 
@@ -284,6 +388,7 @@ node scripts/scratch-min-stalemate4.mjs 22 13 12 14400       # area<=22, tiles<=
 node scripts/scratch-min-score.mjs                           # 4x4 census, optimal blanks
 node scripts/scratch-min-score.mjs ".q../qis./.sox/..xu"     # any specific board(s)
 node scripts/scratch-best-play.mjs ".fy./faan/yae./.n.."    # replay the cheapest build
+node scripts/scratch-draw.mjs ".sez./aweel/.yea./..w.."     # board + transpose, both ways
 node scripts/scratch-board-report.mjs ".q../qis./.sox/..xu" # validity/deadness/inventory
 ```
 
