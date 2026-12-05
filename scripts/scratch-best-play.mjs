@@ -258,8 +258,8 @@ L.push(`TOTAL ${best.score}`);
 // still have been live after every play except the last.
 let endedEarly = 0, walked = 0;
 best.chain.forEach((play, i) => {
-  walked |= play.added;
-  if (i < best.chain.length - 1 && (trans.get(walked) || []).length === 0) endedEarly = i + 1;
+    walked |= play.added;
+    if (i < best.chain.length - 1 && (trans.get(walked) || []).length === 0) endedEarly = i + 1;
 });
 L.push('');
 L.push(`position dead before the last play: ${endedEarly ? `YES, after play ${endedEarly}` : 'no'}`);
