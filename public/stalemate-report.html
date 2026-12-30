@@ -530,6 +530,7 @@
 <h2 id="reproducing">Reproducing</h2>
 <pre><code>node scripts/stalemate-pipeline.mjs # full run from scratch, writes stalemate-results/</code></pre>
 <p>Sweeps print progress every 10 s (percentage of a pre-counted total, current box/hole-count, rate, ETA) and flag any single shape that takes over 2 s, so a long run can be watched rather than guessed at. Large result files are written under <code>stalemate-results/</code>: 11,669 smallest-sweep survivor records, 601 dense-sweep survivor records, and full analyses for 84 dead boards including optimal blanks, build sequences and end-of-game values. This page is edited by hand from those results; the pipeline does not generate it.</p>
+<p>GitHub code and files: <a href="https://github.com/kord/scrabble-lookup/blob/master/scripts/stalemate-pipeline.mjs"><code>scripts/stalemate-pipeline.mjs</code></a> (the pipeline), <a href="https://github.com/kord/scrabble-lookup/blob/master/public/stalemate-report.html"><code>public/stalemate-report.html</code></a> (this page), and <a href="https://github.com/kord/scrabble-lookup">kord/scrabble-lookup</a> (the repository).</p>
   </main>
   <footer>Data from <code>stalemate-results/</code> via <code>scripts/stalemate-pipeline.mjs</code> &middot; CSW24 lexicon (280,887 words).</footer>
 </article>
